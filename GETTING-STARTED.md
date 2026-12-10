@@ -5,6 +5,12 @@ Read this first (10 min). Then the team brief (`docs/team-brief.md`) for flow, r
 ## 1. What we build in one sentence
 A child reads a page aloud to a felt fox in a sleeping forest, fully offline. The fox reads first, then listens. After the page, at most two tricky words glow gold and become a **Silbenzauber** (syllable practice with live feedback until the word is right). Every reread wakes the forest a bit more. Parents and teachers get a separate view.
 
+## Hackathon rules in one box
+Allowed in advance: boilerplate, templates, libraries, assets, research, designs. **Not allowed:** a ready-made project. **The main features are built during the five hours.**
+- Our main features (reading page, recording, the reading check, Silbenzauber, wake logic, parent view, backend, orchestrator) are written on the day, in `src/` and `server/`.
+- `assets/` and `docs/` are prepared material. `prep/` and `docs/reference/` are reference only: read them, don't import or copy code from them (see `prep/README.md`).
+- `HACKATHON.md` already lists every file of the kickoff commit as prepared. Fill in "Built during the hackathon" as you go.
+
 ## 2. Channels
 | What | Where |
 |---|---|
@@ -37,10 +43,11 @@ lemonade config set "whispercpp.args=-nfa -dtw large.v3.turbo"
 | `docs/motion-spec.md` | Every moment: what moves, how long, which sound, fox state machine | The frontend's source of truth |
 | `docs/child-experience.md` | Tone, wording rules, feedback rules | Read before writing any copy |
 | `docs/feedback-timing-evidence.md` | Why no live marking during page reading, why live feedback in Silbenzauber | For pitch questions |
-| `tools/reading/` | Prepared analysis scripts (alignment, variant scoring) | Speech role starts here. List reused files in `HACKATHON.md` |
+| `docs/reference/` | Scene previews: `multiplane-preview.html` (primary), `scene-preview.html` (video version) | Visual target with positions, depths and timings. Build the scene component yourself |
+| `prep/reading-bench/` | Benchmark scripts from before the event (Whisper alignment, variant scoring) | Reference only: numbers and pitfalls. The app's reading check is written on the day |
 
 ## 5. The living forest: how to put the scene together
-**Primary: the multiplane scene** (`docs/multiplane-preview.html`, like Nighty Night or old Disney multiplane). Planes in `assets/scene/layers/`, each in an `asleep-` and `awake-` version with identical masks:
+**Primary: the multiplane scene** (`docs/reference/multiplane-preview.html`, like Nighty Night or old Disney multiplane). Planes in `assets/scene/layers/`, each in an `asleep-` and `awake-` version with identical masks:
 1. `*-back.webp` (distant forest), moves least (depth 0.4)
 2. mist (CSS gradients, drifts, fades as the forest wakes)
 3. `*-mid.webp` (ground, stump, trees), depth 1. **The fox and the hedgehog live inside this plane** with a soft contact shadow, so they move with the ground
@@ -48,7 +55,9 @@ lemonade config set "whispercpp.args=-nfa -dtw large.v3.turbo"
 5. `*-near.webp` (nearest trunks, ferns, mushrooms), depth 2.2; it hides parts of the hedgehog, which makes the scene feel built, not stickered
 6. a blue multiply grade that fades out
 
-One number drives everything: `--w` from 0 (asleep) to 1 (awake). Each sentence read raises it a little (eased), so the forest wakes gradually while the child reads: awake layers fade in, mist clears, fireflies appear, characters warm up (CSS filter). Planes follow the pointer slightly and drift slowly; `prefers-reduced-motion` stops the movement. Copy the logic from the preview; it is about 40 lines.
+One number drives everything: `--w` from 0 (asleep) to 1 (awake). Each sentence read raises it a little (eased) and **lights one more lantern**: a pool of the awake art opens around that lantern (CSS mask), and above about 0.6 the whole forest fades in. Mist clears, fireflies appear, the hedgehog wakes at 0.3, the squirrel appears on the tree at 0.6. Characters are graded from blue night to warm evening (an SVG colour matrix). Planes follow the pointer slightly and drift slowly; `prefers-reduced-motion` stops the movement. Lantern positions and all numbers are in the preview; build the component on the day.
+
+**Fox states blend:** transition clips `fox-read-to-handover`, `fox-handover-to-listen`, `fox-listen-to-cheer`, `fox-cheer-to-listen`, `fox-listen-to-read` start on one loop's pose and end on the next one's. Play the transition once (about 1.8× speed), then the target loop, on two stacked `<video>`s with a 200 ms crossfade. Without a transition clip, crossfade directly.
 
 **Video version (fallback and pitch video):** the Kling loops below. Layers, bottom to top (all `position:absolute`, 16:9 stage, `object-fit:cover`):
 
