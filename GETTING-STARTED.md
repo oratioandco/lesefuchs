@@ -46,6 +46,7 @@ lemonade config set "whispercpp.args=-nfa -dtw large.v3.turbo"
 | `docs/child-experience.md` | Tone, wording rules, feedback rules | Read before writing any copy |
 | `docs/feedback-timing-evidence.md` | Why no live marking during page reading, why live feedback in Silbenzauber | For pitch questions |
 | `docs/reference/` | Scene previews: `multiplane-preview.html` (primary), `scene-preview.html` (video version) | Visual target with positions, depths and timings. Build the scene component yourself |
+| `package.json`, `vite.config.ts`, `src/`, `server/main.py` | Starter template: empty Vite + React + TS app (tokens and fonts imported, `/api` proxied to :8000) and an empty FastAPI app with `/api/health` | `npm install && npm run dev` (5173) and `npm run server` (8000). Build every feature on top; folders `src/components`, `src/screens`, `src/lib` are empty |
 | `prep/reading-bench/` | Benchmark scripts from before the event (Whisper alignment, variant scoring) | Reference only: numbers and pitfalls. The app's reading check is written on the day |
 
 ## 5. The living forest: how to put the scene together
