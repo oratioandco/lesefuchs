@@ -28,8 +28,11 @@ One 16:9 stage, full-bleed forest. Everything for the child sits on top of it.
 | Fox reads | `Reading` | `read` | asleep | karaoke underline (`.karaoke`) follows the TTS word timings |
 | Handover | `Reading` | `read→handover`, then `handover` | | fox line „Jetzt du.“ (phrases.json) |
 | Child reads | `Reading` | `handover→listen`, `listen` | **one lantern per sentence read** | plain text, mic ring shows volume. No marks |
-| After the page | `Reading` | `listen→cheer→listen` | | praise first, then max 2 words turn gold (`.tricky`, stagger 120 ms) |
+| Thinking (2–5 s) | `Reading` | `listen` (ears up, small nod) | lanterns already lit stay on | no spinner; the fox „überlegt“. Start Whisper on finished sentences while the child still reads, so the wait after the last word stays short |
+| After the page | `Reading` | `listen→cheer→listen` | | praise first (one measured fact), then max 2 words turn gold (`.tricky`, stagger 120 ms) |
+| → auto-advance | | | | after ~2 s the orchestrator's next step (JSON) opens Silbenzauber for the first gold word by itself. No tap. No gold word → straight to reread |
 | Silbenzauber | `Spell` | `listen` | | word in syllables (`.syl`, `--syl-a/b`), „Anhören“ / „Selbst sagen“, live feedback per syllable, max 2 tries, then the fox reads it |
+| Reread | `Reading` | `handover`, `listen` | more lanterns per smoother sentence | „Noch einmal?“ The orchestrator picks reread, an easier text, or done |
 | Done | `Freed` | `freed` | all lights on → clearing blooms | „Geschafft! Der Wald ist wach.“, words in the Zauberbuch |
 | Parents | `Parents` | – | – | wcpm, accuracy, practice words, „0 Byte gesendet“, „Lernverlaufsmessung, keine Diagnose“ |
 
