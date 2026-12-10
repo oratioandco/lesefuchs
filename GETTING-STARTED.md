@@ -40,7 +40,17 @@ lemonade config set "whispercpp.args=-nfa -dtw large.v3.turbo"
 | `tools/reading/` | Prepared analysis scripts (alignment, variant scoring) | Speech role starts here. List reused files in `HACKATHON.md` |
 
 ## 5. The living forest: how to put the scene together
-Layers, bottom to top (all `position:absolute`, 16:9 stage, `object-fit:cover`):
+**Primary: the multiplane scene** (`docs/multiplane-preview.html`, like Nighty Night or old Disney multiplane). Planes in `assets/scene/layers/`, each in an `asleep-` and `awake-` version with identical masks:
+1. `*-back.webp` (distant forest), moves least (depth 0.4)
+2. mist (CSS gradients, drifts, fades as the forest wakes)
+3. `*-mid.webp` (ground, stump, trees), depth 1. **The fox and the hedgehog live inside this plane** with a soft contact shadow, so they move with the ground
+4. fireflies (canvas, count grows with wake)
+5. `*-near.webp` (nearest trunks, ferns, mushrooms), depth 2.2; it hides parts of the hedgehog, which makes the scene feel built, not stickered
+6. a blue multiply grade that fades out
+
+One number drives everything: `--w` from 0 (asleep) to 1 (awake). Each sentence read raises it a little (eased), so the forest wakes gradually while the child reads: awake layers fade in, mist clears, fireflies appear, characters warm up (CSS filter). Planes follow the pointer slightly and drift slowly; `prefers-reduced-motion` stops the movement. Copy the logic from the preview; it is about 40 lines.
+
+**Video version (fallback and pitch video):** the Kling loops below. Layers, bottom to top (all `position:absolute`, 16:9 stage, `object-fit:cover`):
 
 1. **Forest loop** `forest-{level}-loop.mp4`, `muted loop playsinline autoplay`, poster `forest-{level}.jpg`. Level 0 = asleep, 1 = waking, 2 = awake.
 2. **Level up:** play `forest-wake-1.mp4` (0→1) or `forest-wake-2.mp4` (1→2) once on a second `<video>` above the loop, then swap the loop underneath and fade the transition out (300 ms). Play `wake-swell` with it. Never change `src` on a visible video (it flashes): keep two stacked `<video>`s and crossfade.
