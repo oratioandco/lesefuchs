@@ -80,6 +80,13 @@ One number drives everything: `--w` from 0 (asleep) to 1 (awake). Each sentence 
 - **Silbenzauber (single word):** live feedback is right here. Child tries → the syllable that went wrong glows and the child tries again → after 2 tries the fox reads it syllable by syllable, then whole → the child repeats it (counts as "with help") → the word returns once later.
 - Gold is the only marking colour. No red, no scores, no „falsch“.
 
+## 6a. Speech: what to build (numbers in `docs/asr-model-comparison.md`)
+1. **Whisper-Large-v3-Turbo** via Lemonade, word timestamps, `language=de`. Prompt: `Ähm, also, der, die, das Kind liest... liest langsam vor, mit Fehlern und Wiederholungen, wie gesprochen.` **Never** pass the page text as prompt: Whisper then copies it and hides errors (18 instead of 25 of 43 found in our tests).
+2. Align the transcript to the known page text. Differences are candidates; pauses ≥ 1 s before a word come from the timestamps.
+3. **Gold only when sure:** for articles and endings, score the word against its likely misreadings with two phoneme models (`facebook/wav2vec2-xlsr-53-espeak-cv-ft`, `pklumpp/Wav2Vec2_CommonPhone`); a word turns gold only if both pick the same misreading. Our test: 26 of 31 errors, 8 false alarms on 200 correct words; strict: 23 and 5.
+4. Self-corrections are not detected reliably (about 4 of 12). Never claim them in the demo; praise one only when the transcript clearly shows it.
+5. Demo text: rehearse a page with 2–3 typical slips (der/die swap, swallowed ending) that the pipeline catches every time.
+
 ## 7. Timeline
 | Clock | Milestone |
 |---|---|
