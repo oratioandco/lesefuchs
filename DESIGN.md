@@ -14,12 +14,12 @@ One 16:9 stage, full-bleed forest. Everything for the child sits on top of it.
 │  │ page text  .read          │           covered)            │
 │  │                           │                               │
 │  └───────────────────────────┘                               │
-│                       ( ● record 64 px, --amber )            │  one main action, bottom centre
+│                       ( ● record 64 px, --amber )            │  one main action, bottom center
 └──────────────────────────────────────────────────────────────┘
 ```
 - The text never moves, scales or animates. Characters move beside it.
 - One animation at a time. While the mic records or TTS speaks: no sound, creatures pause.
-- Parent view is a separate plain screen (`--bg`, `--ink`), reached by a small „Für Eltern“ link, never from a child flow.
+- Parent view is a separate plain screen (`--bg`, `--ink`), reached by a small „Für Erwachsene“ link (teacher or parent), never from a child flow.
 
 ## 2. Screens and flow (designs in `docs/design/`)
 | Step | Screen | Fox state | Scene | Child sees |
@@ -42,7 +42,7 @@ One 16:9 stage, full-bleed forest. Everything for the child sits on top of it.
 | `ForestStage` | `wake(nLit)`, `bloom()` | layers in `assets/scene/layers/`, lantern positions and timings from the multiplane preview |
 | `Fox` | `read` `handover` `listen` `cheer` `freed` | two stacked `<video>`s, transition clip `fox-A-to-B` at 1.8×, 200 ms crossfade; `.webm` Chrome, `.mov` Safari |
 | `ReadingCard` | fox-reading, child-reading, review | `--paper`, `--shadow-card`, `--r-lg`, `.read` (28 px, `--measure` 46ch) |
-| `Word` | plain, karaoke, tricky, syllables | `.karaoke`, `.tricky` (gold is the only marking colour), `.syl` |
+| `Word` | plain, karaoke, tricky, syllables | `.karaoke`, `.tricky` (gold is the only marking color), `.syl` |
 | `RecordButton` | idle, recording (ring = mic level), thinking | `--amber`, `--tap-main` 64 px, focus ring `--focus` |
 | `FoxLine` | one line under or beside the fox | `--font-display`, text **only** from `assets/content/phrases.json` |
 | `SpellCard` | syllables, listening, success, fox reads | `--syl-a/b`, `--ease-spring` only on success |
