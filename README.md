@@ -10,6 +10,8 @@ Team project for **Local Hack for Local AI, Copernicus Berlin × AMD**, Friday 1
 - **Everything runs locally:** Lemonade (Qwen3-VL-4B as orchestrator, Whisper-Large-v3-Turbo), Piper for the voice. The demo runs in airplane mode.
 
 ## Before Friday
+**Start with [GETTING-STARTED.md](GETTING-STARTED.md)** (setup, channels, where everything will be, how the forest scene works).
+
 1. Install Lemonade (https://lemonade-server.ai) and pull the models:
    ```bash
    lemonade pull Qwen3-VL-4B-Instruct-GGUF
