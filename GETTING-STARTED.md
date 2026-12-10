@@ -1,6 +1,6 @@
 # Getting started: Lesefuchs at Local Hack (Fri 11 Dec 2026)
 
-Read this first (10 min). Then the team brief (`docs/team-brief.md`) for flow, roles and the API contract.
+Read this first (10 min). Frontend: then `DESIGN.md` (one page). Then the team brief (`docs/team-brief.md`) for flow, roles and the API contract.
 
 ## 1. What we build in one sentence
 A child reads a page aloud to a felt fox in a sleeping forest, fully offline. The fox reads first, then listens. After the page, at most two tricky words glow gold and become a **Silbenzauber** (syllable practice with live feedback until the word is right). Every reread wakes the forest a bit more. Parents and teachers get a separate view.
