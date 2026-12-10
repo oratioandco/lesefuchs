@@ -28,6 +28,8 @@ lemonade pull Whisper-Large-v3-Turbo
 lemonade pull Qwen3-VL-4B-Instruct-GGUF
 lemonade config set "whispercpp.args=-nfa -dtw large.v3.turbo"
 # Node 20+, Python 3.11+
+# Speech role: pre-download the two phoneme models at home (venue Wi-Fi is shared):
+# hf download facebook/wav2vec2-xlsr-53-espeak-cv-ft && hf download pklumpp/Wav2Vec2_CommonPhone && hf download facebook/wav2vec2-large-xlsr-53 config.json
 ```
 
 ## 4. Where everything is (after the 12:00 kickoff commit)
