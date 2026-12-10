@@ -1,6 +1,6 @@
 # Lesefuchs
 
-**A child reads aloud to an enchanted felt fox, offline.** The laptop hears which words were tricky, turns them into two-colour syllable spells, and the forest glows brighter with every reread. Parents get the real numbers in a separate view. No recording leaves the device.
+**A friendly felt fox reads with a child, offline.** The fox reads the page first, then listens while the child reads. Tricky words become two-colour syllable spells, and every reread wakes the sleeping forest a little more. Parents get the real numbers in a separate view. No recording leaves the device.
 
 Team project for **Local Hack for Local AI, Copernicus Berlin × AMD**, Friday 11 December 2026.
 
