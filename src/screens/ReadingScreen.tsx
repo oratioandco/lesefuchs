@@ -1,23 +1,16 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ForestBackdrop } from "../components/ForestBackdrop";
 import { Fox, type FoxState } from "../components/Fox";
 import { ReadingCard } from "../components/ReadingCard";
 import { RecordButton } from "../components/RecordButton";
-import { analyse, type AnalyseResult } from "../lib/api";
-import { DEMO_LINE_COUNT, getDemoLines, getDemoText, phrase } from "../lib/content";
-import { useMic, type MicState } from "../lib/useMic";
+import { SpellCard } from "../components/SpellCard";
+import { Waveform } from "../components/Waveform";
+import { analyse, newSession, nextStep, speak, type AnalyseResult, type NextStep } from "../lib/api";
+import { getDemoLines, getDemoText, phrase } from "../lib/content";
+import { useMic } from "../lib/useMic";
 
-type Phase = "ready" | "checking" | "done" | "retry";
+type Phase = "start" | "foxReads" | "yourTurn" | "checking" | "spell" | "retry" | "freed";
 
-const STATUS: Record<MicState, string> = {
-  idle: "Tippe auf das Mikrofon und lies die zwei Zeilen laut vor.",
-  requesting: "Das Mikrofon wird eingeschaltet …",
-  recording: "Ich höre zu … Tippe noch einmal, wenn du fertig bist.",
-  denied: "Bitte erlaube das Mikrofon in den Einstellungen und tippe noch einmal.",
-  error: "Das Mikrofon ist gerade nicht verfügbar. Versuch es gleich noch einmal.",
-};
-
-// Smallest recording worth sending (about a second of speech); below that the mic heard nothing.
 const MIN_AUDIO_BYTES = 2000;
 
 export function ReadingScreen() {
@@ -25,74 +18,97 @@ export function ReadingScreen() {
   const lines = getDemoLines();
   const { state, level, start, stop } = useMic();
 
-  const [phase, setPhase] = useState<Phase>("ready");
+  const [phase, setPhase] = useState<Phase>("start");
+  const [fox, setFox] = useState<FoxState>("cheer");
+  const [foxLine, setFoxLine] = useState(phrase("fox_greeting"));
+  const [forest, setForest] = useState<0 | 1 | 2>(0);
   const [result, setResult] = useState<AnalyseResult | null>(null);
-  const [readingNo, setReadingNo] = useState(0);
+  const [spell, setSpell] = useState<NextStep | null>(null);
+  const session = useRef("");
+  const readingNo = useRef(0);
 
   const recording = state === "recording";
-  const busy = state === "requesting" || phase === "checking";
+
+  /** The fox says a line from phrases.json: bubble + Piper voice. Nothing plays while the mic records. */
+  async function say(line: string, foxState?: FoxState) {
+    if (foxState) setFox(foxState);
+    setFoxLine(line);
+    await speak(line);
+  }
 
   async function begin() {
-    setResult(null);
-    setPhase("ready");
-    await start();
+    session.current = await newSession(text.id);
+    setPhase("foxReads");
+    await say(foxLine || phrase("fox_greeting"), "cheer"); // the greeting is spoken on the first tap (browsers block audio before)
+    await say(phrase("session_start"), "cheer");
+    setFox("read");
+    setFoxLine("");
+    for (const s of lines) await speak(s.words.map((w) => (w.pre ?? "") + w.w + (w.p ?? "")).join(" "), 0.9);
+    setFox("handover");
+    await say(phrase("your_turn"));
+    setFox("listen");
+    setPhase("yourTurn");
   }
 
-  /** Child is done: check the recording against the two lines on screen, entirely on this laptop. */
   async function finish() {
     const audio = await stop();
-    if (audio.size < MIN_AUDIO_BYTES) {
-      setPhase("retry");
-      return;
-    }
-    const no = readingNo + 1;
-    setReadingNo(no);
+    if (audio.size < MIN_AUDIO_BYTES) { setPhase("retry"); await say(phrase("no_audio_heard")); setPhase("yourTurn"); return; }
+    readingNo.current += 1;
     setPhase("checking");
+    setFoxLine("");
     try {
-      const res = await analyse(audio, text.id, no, "", { first: 0, count: DEMO_LINE_COUNT });
-      const heardNothing = res.words.every((w) => w.op === "del");
-      if (heardNothing || res.quality === "low") {
-        // bad audio: never blame the child, never mark words
-        setPhase("retry");
-        return;
-      }
+      const res = await analyse(audio, text.id, readingNo.current, session.current);
       setResult(res);
-      setPhase("done");
+      if (res.quality !== "low") setForest((f) => (Math.max(f, Math.min(2, readingNo.current)) as 0 | 1 | 2));
+      await decide(res);
     } catch {
-      setPhase("retry");
+      readingNo.current -= 1;
+      await say(phrase("no_audio_heard"));
+      setPhase("yourTurn");
     }
   }
 
-  const tricky = phase === "done" && result ? result.tricky : [];
-
-  // Everything the fox says comes from phrases.json.
-  let foxLine = phrase("your_turn");
-  let foxState: FoxState = "listen";
-  if (phase === "checking") {
-    foxLine = "";
-  } else if (phase === "retry") {
-    foxLine = phrase("no_audio_heard");
-  } else if (phase === "done") {
-    if (tricky.length === 0) {
-      foxLine = phrase("all_smooth");
-      foxState = "cheer";
+  /** The orchestrator (Qwen3-VL-4B with guardrails) picks spell, reread or freed. */
+  async function decide(res: AnalyseResult) {
+    const step = await nextStep(session.current, readingNo.current, res);
+    if (step._type === "spell" && step.word) {
+      await say(step.phrase, "cheer");
+      setFox("listen");
+      setSpell(step);
+      setPhase("spell");
+      await speak(phrase("spell_repeat_prompt"));
+    } else if (step._type === "reread") {
+      setPhase("yourTurn");
+      await say(step.phrase, "listen");
     } else {
-      foxLine = phrase("reread_invite");
+      setForest(2);
+      setPhase("freed");
+      await say(step.phrase, "freed");
     }
   }
 
-  const status =
-    phase === "checking"
-      ? "Ich höre mir gerade alles noch einmal an …"
-      : phase === "done" && !recording && state === "idle"
-        ? tricky.length > 0
-          ? "Die goldenen Wörter waren knifflig. Tippe aufs Mikrofon, um die Zeilen noch einmal zu lesen."
-          : "Tippe aufs Mikrofon, wenn du die Zeilen noch einmal lesen möchtest."
-        : STATUS[state];
+  async function spellDone() {
+    const word = spell?.word ?? "";
+    setSpell(null);
+    setPhase("checking");
+    await say(phrase("spell_done", { word }), "cheer");
+    if (result) await decide(result);
+  }
+
+  const tricky = result && phase !== "foxReads" ? result.tricky : [];
+  const status: Record<Phase, string> = {
+    start: "Tippe auf „Los geht's“.",
+    foxReads: "Der Fuchs liest vor. Lies mit den Augen mit.",
+    yourTurn: recording ? "Ich höre zu … Tippe noch einmal, wenn du fertig bist." : "Tippe aufs Mikrofon und lies die Seite vor.",
+    checking: "Der Fuchs hört nach …",
+    spell: "Sprich jede Silbe nach.",
+    retry: "Noch einmal, bitte.",
+    freed: "Der Wald ist wach!",
+  };
 
   return (
     <main className="stage">
-      <ForestBackdrop reading={recording} />
+      <ForestBackdrop level={forest} />
       <div className="stage__wash" aria-hidden="true" />
 
       <header className="topbar">
@@ -104,24 +120,29 @@ export function ReadingScreen() {
       </header>
 
       <div className="reading">
-        <ReadingCard title={text.title} lines={lines} tricky={tricky} />
-
+        {phase === "spell" && spell ? (
+          <SpellCard word={spell.word ?? ""} syllables={spell.syllables ?? [spell.word ?? ""]} onDone={() => void spellDone()} />
+        ) : (
+          <div className="reading__page">
+            <ReadingCard title={text.title} lines={lines} tricky={tricky} />
+            <Waveform level={level} active={recording} />
+          </div>
+        )}
         <aside className="reading__friend">
           {foxLine && <p className="fox-line">{foxLine}</p>}
-          <Fox state={foxState} />
+          <Fox state={fox} />
         </aside>
       </div>
 
       <footer className="actions">
-        <RecordButton
-          recording={recording}
-          busy={busy}
-          level={level}
-          onToggle={recording ? finish : begin}
-        />
+        {phase === "start" ? (
+          <button className="btn btn--primary btn--start" onClick={() => void begin()}>Los geht's</button>
+        ) : phase === "yourTurn" ? (
+          <RecordButton recording={recording} busy={state === "requesting"} level={level} onToggle={recording ? () => void finish() : () => void start()} />
+        ) : null}
         <p className={`status${recording ? " status--recording" : ""}`} role="status" aria-live="polite">
           <span className="status__dot" aria-hidden="true" />
-          {status}
+          {status[phase]}
         </p>
       </footer>
     </main>

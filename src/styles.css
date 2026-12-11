@@ -350,3 +350,59 @@ button { font: inherit; }
   .record__ring { transition: none; }
   .record:hover { transform: none; }
 }
+
+/* --- flow: start button, page + waveform, Silbenzauber (built during the hackathon) --- */
+.btn {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.4vw, 22px);
+  font-weight: 800;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75em 1.5em;
+  cursor: pointer;
+  color: var(--forest-ink);
+  background: var(--cream, #fffdf7);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
+}
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn--primary { background: var(--amber); color: #2a1a05; }
+.btn--ghost { background: var(--paper); }
+.btn--start { font-size: clamp(18px, 1.8vw, 28px); }
+.reading__page { display: flex; flex-direction: column; gap: var(--s3, 12px); max-width: min(52vw, 900px); }
+.waveform { width: 100%; height: clamp(44px, 5vw, 90px); opacity: 0; transition: opacity 300ms var(--ease-out, ease); }
+.waveform--on { opacity: 1; }
+.spell-card {
+  z-index: 2;
+  margin: 4vh auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s4, 20px);
+  padding: clamp(20px, 3vw, 44px) clamp(24px, 4vw, 64px);
+  background: var(--paper);
+  border-radius: 28px;
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.35);
+}
+.spell-card__label { margin: 0; font-family: var(--font-display); font-weight: 800; color: var(--forest-muted, #5d6b55); letter-spacing: 0.04em; }
+.spell-card__syllables { display: flex; gap: clamp(8px, 1vw, 18px); }
+.syl {
+  font-family: var(--font-read);
+  font-size: clamp(44px, 6vw, 110px);
+  line-height: 1.1;
+  padding: 0.08em 0.3em;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--ink);
+  transition: background 250ms var(--ease-out, ease), transform 250ms var(--ease-out, ease);
+}
+.syl--on { background: var(--gold); transform: translateY(-4px); }
+.spell-card__actions { display: flex; gap: var(--s3, 12px); }
+@media (prefers-reduced-motion: reduce) { .syl { transition: none; } .syl--on { transform: none; } }
+/* full page text: wide card, sentences run on, fox moves right of the card */
+.reading__page { width: min(42vw, 800px); max-width: none; align-self: flex-start; }
+.reading__page .reading-card { width: 100%; max-width: none; max-height: calc(100vh - 230px); overflow: auto; flex: none; padding: clamp(16px, 2.2vw, 40px) clamp(20px, 2.8vw, 52px); }
+.reading__page .reading-card__text { font-size: clamp(15px, min(1.55vw, 2.75vh), 30px); line-height: 1.65; }
+.reading__page .reading-card__line { display: inline; margin: 0; }
+.reading__page .reading-card__line + .reading-card__line { margin: 0; }
+.reading__page .reading-card__line::after { content: " "; }
+.reading__page ~ .reading__friend { left: 57%; }

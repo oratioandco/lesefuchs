@@ -2,57 +2,61 @@ import { useEffect, useRef, useState } from "react";
 
 export type FoxState = "read" | "handover" | "listen" | "cheer" | "freed";
 
-const FOX_SRC: Record<FoxState, string> = {
-  read: "/assets/characters/fox-read.png",
-  handover: "/assets/characters/fox-handover.png",
-  listen: "/assets/characters/fox-listen.png",
-  cheer: "/assets/characters/fox-cheer.png",
-  freed: "/assets/characters/fox-freed.png",
-};
+const still = (s: FoxState) => `/assets/characters/fox-${s}.png`;
+const clip = (s: FoxState) => `/assets/characters/fox-${s}.webm`;
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Preload all states so a crossfade never waits on a network request.
-Object.values(FOX_SRC).forEach((src) => {
+// Preload the stills so a crossfade never waits.
+(["read", "handover", "listen", "cheer", "freed"] as FoxState[]).forEach((s) => {
   const image = new Image();
-  image.src = src;
+  image.src = still(s);
 });
 
-type FoxProps = {
-  state: FoxState;
-};
+type FoxProps = { state: FoxState };
 
-/** Two stacked stills, crossfaded in 200 ms when the fox changes state. */
+/**
+ * Animated felt fox: two stacked alpha-video loops, crossfaded when the state changes
+ * (never swap src on the visible video, it flashes). Reduced motion: the stills only.
+ */
 export function Fox({ state }: FoxProps) {
-  const src = FOX_SRC[state];
-  const [layers, setLayers] = useState<{ a: string; b: string }>({ a: src, b: src });
+  const [layers, setLayers] = useState<{ a: FoxState; b: FoxState }>({ a: state, b: state });
   const [active, setActive] = useState<"a" | "b">("a");
-  const shown = useRef(src);
+  const shown = useRef(state);
+  const refs = { a: useRef<HTMLVideoElement>(null), b: useRef<HTMLVideoElement>(null) };
+  const motion = !reducedMotion();
 
   useEffect(() => {
-    if (shown.current === src) return;
-    shown.current = src;
-    if (active === "a") {
-      setLayers((current) => ({ ...current, b: src }));
-      setActive("b");
-    } else {
-      setLayers((current) => ({ ...current, a: src }));
-      setActive("a");
-    }
-  }, [src, active]);
+    if (shown.current === state) return;
+    shown.current = state;
+    const next = active === "a" ? "b" : "a";
+    setLayers((cur) => ({ ...cur, [next]: state }));
+    const el = refs[next].current;
+    if (!el || !motion) { setActive(next); return; }
+    const show = () => { void el.play().catch(() => undefined); setActive(next); el.removeEventListener("canplay", show); };
+    el.addEventListener("canplay", show);
+    el.load();
+  }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <figure className="fox" aria-label="Der Fuchs hört zu">
-      <img
-        className={`fox__layer${active === "a" ? " fox__layer--active" : ""}`}
-        src={layers.a}
-        alt={active === "a" ? "Der Fuchs" : ""}
-        draggable={false}
-      />
-      <img
-        className={`fox__layer${active === "b" ? " fox__layer--active" : ""}`}
-        src={layers.b}
-        alt={active === "b" ? "Der Fuchs" : ""}
-        draggable={false}
-      />
+    <figure className="fox" aria-label="Der Fuchs">
+      {(["a", "b"] as const).map((k) =>
+        motion ? (
+          <video
+            key={k}
+            ref={refs[k]}
+            className={`fox__layer${active === k ? " fox__layer--active" : ""}`}
+            src={clip(layers[k])}
+            poster={still(layers[k])}
+            muted
+            loop
+            playsInline
+            autoPlay
+            aria-hidden={active !== k}
+          />
+        ) : (
+          <img key={k} className={`fox__layer${active === k ? " fox__layer--active" : ""}`} src={still(layers[k])} alt="" draggable={false} />
+        ),
+      )}
     </figure>
   );
 }
