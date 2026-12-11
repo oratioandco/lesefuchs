@@ -1,6 +1,6 @@
 # Lesefuchs (hackathon repo)
 
-A child reads aloud to a felt fox, fully offline. Start with `GETTING-STARTED.md` and `DESIGN.md`, then `docs/team-brief.md` and `docs/motion-spec.md`.
+A child reads aloud to a felt fox, fully offline. Start with `GETTING-STARTED.md` and `DESIGN.md`, then `docs/architecture.md` (how the loop works), `docs/team-brief.md` and `docs/motion-spec.md`.
 
 ## Rules (non-negotiable)
 - **No children's data:** never add recordings, names or transcripts of real children. `.gitignore` blocks audio except `assets/ui/sounds/`.
