@@ -62,7 +62,7 @@ def levenshtein(ref: list[str], hyp: list[str]) -> list[tuple[str, int | None, i
     n, m = len(ref), len(hyp)
     D = np.zeros((n + 1, m + 1))
     D[:, 0] = np.arange(n + 1)
-    D[0, :] = np.arange(m + 1)
+    D[0, :] = 0  # free leading insertions: talk before the page starts ("check, check") is ignored
     for i in range(1, n + 1):
         for j in range(1, m + 1):
             s = 0.0 if ref[i - 1] == hyp[j - 1] else (0.6 if _sim(ref[i - 1], hyp[j - 1]) > 0.4 else 1.0)
@@ -75,6 +75,8 @@ def levenshtein(ref: list[str], hyp: list[str]) -> list[tuple[str, int | None, i
                 ops.append(("ok" if s == 0 else "sub", i - 1, j - 1)); i -= 1; j -= 1; continue
         if i > 0 and D[i, j] == D[i - 1, j] + 1:
             ops.append(("del", i - 1, None)); i -= 1; continue
+        if i == 0:
+            ops.append(("ins", None, j - 1)); j -= 1; continue
         ops.append(("ins", None, j - 1)); j -= 1
     return ops[::-1]
 
