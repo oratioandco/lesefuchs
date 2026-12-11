@@ -40,6 +40,9 @@ npm install && npm run dev   # http://localhost:5173
 [Adjust to the final repo.]
 
 ## Built during the hackathon
+- First screen (`src/screens/ReadingScreen.tsx`): forest stage, offline chip, reading card with the first two level-1 sentences from `texts.json`, fox line from `phrases.json`
+- Local microphone listening (`src/lib/useMic.ts`): permission-safe getUserMedia, live volume ring on the 64 px record button, no audio leaves the device
+- Word renderer, reading card, crossfading fox stills, token-only layout and responsive styles
 - [app screens, reading view, record flow, Silbenzauber, adult view, backend endpoints, orchestrator prompts and schema, wiring …]
 
 ## Prepared before the event (allowed by the rules)

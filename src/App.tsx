@@ -1,4 +1,6 @@
-// Starter template: an empty stage. Build order and component specs: DESIGN.md.
+import { ReadingScreen } from "./screens/ReadingScreen";
+
+// First screen: a student turns on the mic and reads two simple German lines.
 export default function App() {
-  return <main className="stage" />;
+  return <ReadingScreen />;
 }

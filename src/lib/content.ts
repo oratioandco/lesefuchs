@@ -1,0 +1,54 @@
+import textsFile from "../../assets/content/texts.json";
+import phrasesFile from "../../assets/content/phrases.json";
+
+export type Word = {
+  w: string;
+  syl: string[];
+  p?: string;
+  pre?: string;
+};
+
+export type Sentence = {
+  words: Word[];
+};
+
+export type ReadingText = {
+  id: string;
+  title: string;
+  level: number;
+  grade: string;
+  word_count: number;
+  plain: string;
+  sentences: Sentence[];
+};
+
+type TextsData = { texts: ReadingText[] };
+type PhrasesData = { child: Record<string, string[]> };
+
+const texts = textsFile as unknown as TextsData;
+const phrases = phrasesFile as unknown as PhrasesData;
+
+/** Demo text: first two sentences, deliberately short and simple (level 1). */
+export const DEMO_TEXT_ID = "igel-im-hut";
+export const DEMO_LINE_COUNT = 2;
+
+export function getText(id: string): ReadingText {
+  const text = texts.texts.find((candidate) => candidate.id === id);
+  if (!text) throw new Error(`Unknown reading text: ${id}`);
+  return text;
+}
+
+export function getDemoText(): ReadingText {
+  return getText(DEMO_TEXT_ID);
+}
+
+export function getDemoLines(): Sentence[] {
+  return getDemoText().sentences.slice(0, DEMO_LINE_COUNT);
+}
+
+/** Fill {word} placeholders in a child phrase from phrases.json. */
+export function phrase(key: string, vars: Record<string, string> = {}): string {
+  const variants = phrases.child[key];
+  if (!variants || variants.length === 0) return "";
+  return variants[0].replace(/\{(\w+)\}/g, (_, name: string) => vars[name] ?? "");
+}
