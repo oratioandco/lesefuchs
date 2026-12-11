@@ -402,7 +402,28 @@ button { font: inherit; }
 .reading__page { width: min(42vw, 800px); max-width: none; align-self: flex-start; }
 .reading__page .reading-card { width: 100%; max-width: none; max-height: calc(100vh - 230px); overflow: auto; flex: none; padding: clamp(16px, 2.2vw, 40px) clamp(20px, 2.8vw, 52px); }
 .reading__page .reading-card__text { font-size: clamp(15px, min(1.55vw, 2.75vh), 30px); line-height: 1.65; }
+.read-easy .reading-card__text { line-height: var(--lh); }
 .reading__page .reading-card__line { display: inline; margin: 0; }
 .reading__page .reading-card__line + .reading-card__line { margin: 0; }
 .reading__page .reading-card__line::after { content: " "; }
 .reading__page ~ .reading__friend { left: 57%; }
+
+/* "Aa" toggle for the reading typography (standard / "Leicht lesen"). Sits in the card corner, out of the text flow. */
+.type-toggle {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 var(--s3);
+  border: 2px solid var(--paper-line);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--forest-ink);
+  font-family: var(--font-easy);
+  font-size: var(--fs-body);
+  line-height: 1;
+  cursor: pointer;
+}
+.type-toggle[aria-pressed="true"] { background: var(--moss-light); border-color: var(--moss); }
+.type-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

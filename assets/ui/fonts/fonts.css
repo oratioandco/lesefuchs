@@ -2,7 +2,11 @@
    Variable woff2 files from Google Fonts (fonts.gstatic.com), latin + latin-ext subsets.
    Licence: SIL Open Font License 1.1, see OFL.txt in each folder.
    Usage: --font-read: "Atkinson Hyperlegible Next", system-ui, sans-serif;
-          --font-display: "Nunito", var(--font-read);  (headings only, 700/800) */
+          --font-display: "Nunito", var(--font-read);  (headings only, 700/800)
+          --font-easy: "Andika", var(--font-read);     ("Leicht lesen" mode, reading text only)
+   Andika: SIL Global, release 7.000 (2025), unmodified woff2 from the official release zip
+   (software.sil.org/andika), Regular only. OFL 1.1 with Reserved Font Names "Andika" and "SIL",
+   so the file is shipped as is (no subsetting), see andika/OFL.txt and docs/research/reading-fonts.md. */
 
 @font-face {
   font-family: "Atkinson Hyperlegible Next";
@@ -58,3 +62,12 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+
+/* Andika: literacy font for beginning readers (single-storey a and g, distinct I l 1). Full Latin set, one file. */
+@font-face {
+  font-family: "Andika";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("andika/Andika-Regular.woff2") format("woff2");
+}
