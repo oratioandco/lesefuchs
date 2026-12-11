@@ -185,7 +185,7 @@ npm install && npm run dev   # http://localhost:5173
 - docs/motion-spec.md
 - docs/reference/multiplane-preview.html
 - docs/reference/scene-preview.html
-- docs/pitch/deck.html
+- docs/pitch/deck.html (removed to keep the repo under 50 MB; deck online: https://claude.ai/artifact/7YmfP2eoKGvLnGxYS2TVaM)
 - docs/team-brief.md
 - docs/text-levels.md
 - GETTING-STARTED.md
