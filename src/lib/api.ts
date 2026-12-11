@@ -45,6 +45,7 @@ export const nextStep = (session: string, reading_no: number, analyse_result: An
 export const ttsUrl = (text: string, rate = 1) => `/api/tts?text=${encodeURIComponent(text)}&rate=${rate}`;
 
 export function speak(text: string, rate = 1): Promise<void> {
+  if (!text.trim()) return Promise.resolve();
   return new Promise((resolve) => {
     const a = new Audio(ttsUrl(text, rate));
     a.onended = () => resolve();
