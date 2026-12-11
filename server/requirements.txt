@@ -7,3 +7,4 @@ openai
 pyphen
 soundfile
 numpy
+piper-tts

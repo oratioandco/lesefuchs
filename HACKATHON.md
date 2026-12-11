@@ -204,3 +204,7 @@ npm install && npm run dev   # http://localhost:5173
 - src/styles.css
 - tsconfig.json
 - vite.config.ts
+
+## Built during the hackathon
+
+- `server/` backend (FastAPI): `/api/analyse` (Whisper-Large-v3-Turbo on Lemonade with word timestamps, alignment to the page text, energy-based pause detection, tricky words only with two signals), `/api/next-step` (Qwen3-VL-4B on Lemonade picks spell / reread / freed under a JSON schema, rule guard and fallback), `/api/tts` (Piper, offline), `/api/texts`, `/api/session`, `/api/adult/:session`.

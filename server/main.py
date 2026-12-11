@@ -1,13 +1,120 @@
-"""Starter template (prepared before the event, no features): an empty FastAPI app.
+"""Lesefuchs backend (built during the hackathon).
 
-Run: npm run server   (or: cd server && uvicorn main:app --reload --port 8000)
-The Vite dev server proxies /api/* here. Lemonade: http://localhost:13305/api/v1
+Run: npm run server   (or: cd server && .venv/bin/uvicorn main:app --reload --port 8000)
+Models run locally on Lemonade (http://localhost:13305/api/v1): Whisper-Large-v3-Turbo for speech,
+Qwen3-VL-4B for the next-step decision. TTS: Piper (de_DE-thorsten-medium), fully offline.
 """
-from fastapi import FastAPI
+from __future__ import annotations
+
+import json
+import subprocess
+import time
+import uuid
+from pathlib import Path
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import Response
+
+import align
+import lemonade
+import orchestrator
+import tts
+
+ROOT = Path(__file__).resolve().parent.parent
+TEXTS = {t["id"]: t for t in json.loads((ROOT / "assets/content/texts.json").read_text())["texts"]}
+PHRASES = json.loads((ROOT / "assets/content/phrases.json").read_text())
 
 app = FastAPI(title="Lesefuchs")
+SESSIONS: dict[str, dict] = {}  # in memory only: nothing about the child is written to disk
+
+
+def page_words(text_id: str) -> list[str]:
+    t = TEXTS.get(text_id)
+    if not t:
+        raise HTTPException(404, f"unknown text {text_id}")
+    return [w["w"] + w.get("p", "") for s in t["sentences"] for w in s["words"]]
+
+
+def to_wav16k(data: bytes) -> bytes:
+    """Browser audio (webm/ogg/mp4/wav) -> 16 kHz mono WAV, via local ffmpeg."""
+    p = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", "pipe:0", "-ac", "1", "-ar", "16000", "-f", "wav", "pipe:1"],
+        input=data, capture_output=True, check=False,
+    )
+    if p.returncode != 0 or len(p.stdout) < 1000:
+        raise HTTPException(400, "could not decode audio")
+    return p.stdout
 
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True}
+    return {"ok": True, "lemonade": lemonade.alive()}
+
+
+@app.get("/api/texts")
+def texts() -> list[dict]:
+    return [{"id": t["id"], "title": t["title"], "level": t["level"], "grade": t["grade"]} for t in TEXTS.values()]
+
+
+@app.get("/api/texts/{text_id}")
+def text(text_id: str) -> dict:
+    if text_id not in TEXTS:
+        raise HTTPException(404)
+    return TEXTS[text_id]
+
+
+@app.post("/api/session")
+def new_session(body: dict) -> dict:
+    sid = uuid.uuid4().hex[:12]
+    SESSIONS[sid] = {"text_id": body.get("text_id", ""), "readings": [], "practiced": []}
+    return {"session": sid}
+
+
+@app.post("/api/analyse")
+async def analyse(
+    audio: UploadFile = File(...),
+    text_id: str = Form(...),
+    reading_no: int = Form(1),
+    session: str = Form(""),
+) -> dict:
+    ref = page_words(text_id)
+    wav = to_wav16k(await audio.read())
+    t0 = time.time()
+    tr = lemonade.transcribe(wav)
+    hyp = align.drop_trailing_hallucination(align.merge_tokens(tr), ref)
+    result = align.analyse(ref, hyp, wav)
+    result["asr_s"] = round(time.time() - t0, 1)
+    result["transcript"] = " ".join(h["w"] for h in hyp)
+    if session:
+        s = SESSIONS.setdefault(session, {"text_id": text_id, "readings": [], "practiced": []})
+        s["readings"].append({"reading_no": reading_no, **{k: result[k] for k in ("wpm", "accuracy", "tricky", "pauses")}})
+    return result
+
+
+@app.post("/api/next-step")
+def next_step(body: dict) -> dict:
+    sess = SESSIONS.get(body.get("session", ""))
+    practiced = body.get("history") or (sess or {}).get("practiced", [])
+    step = orchestrator.decide(body.get("analyse_result") or {}, int(body.get("reading_no", 1)), practiced, PHRASES["child"])
+    if sess is not None and step.get("_type") == "spell" and step.get("word"):
+        sess["practiced"].append(step["word"])
+    return step
+
+
+@app.get("/api/tts")
+def speak(text: str, rate: float = 1.0) -> Response:
+    return Response(tts.synth(text, rate), media_type="audio/wav")
+
+
+@app.get("/api/adult/{session}")
+def adult(session: str) -> dict:
+    s = SESSIONS.get(session)
+    if not s:
+        raise HTTPException(404)
+    r = s["readings"]
+    return {
+        "wpm_by_reading": [x["wpm"] for x in r],
+        "accuracy": r[-1]["accuracy"] if r else None,
+        "practice_words": s["practiced"],
+        "pauses": r[-1]["pauses"] if r else 0,
+    }
