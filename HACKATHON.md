@@ -44,6 +44,8 @@ npm install && npm run dev   # http://localhost:5173
 - Local microphone listening (`src/lib/useMic.ts`): permission-safe getUserMedia, live volume ring on the 64 px record button, no audio leaves the device
 - Word renderer, reading card, crossfading fox stills, token-only layout and responsive styles
 - `server/` backend (FastAPI): `/api/analyse` (Whisper-Large-v3-Turbo on Lemonade with word timestamps, alignment to the page text, energy-based pause detection, tricky words only with two signals), `/api/next-step` (Qwen3-VL-4B on Lemonade picks spell / reread / freed under a JSON schema, rule guard and fallback), `/api/tts` (Piper, offline), `/api/texts`, `/api/session`, `/api/adult/:session`.
+- Read-aloud check on the reading screen: the mic records raw audio (`useMic.ts`), the child taps stop, `/api/analyse` (now scoped to the lines on screen via `first_sentence`/`n_sentences`) checks the words locally, tricky words glow gold (`Word.tsx`), the fox answers from `phrases.json`; bad or silent audio gets a neutral "try again"
+- Forest backdrop (`ForestBackdrop.tsx`): the prepared `forest-wake-2` clip plays muted once while the child reads, still image for reduced motion
 - [app screens, reading view, record flow, Silbenzauber, adult view, backend endpoints, orchestrator prompts and schema, wiring …]
 
 ## Prepared before the event (allowed by the rules)

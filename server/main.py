@@ -29,11 +29,13 @@ SESSIONS: dict[str, dict] = {}  # in memory only: nothing about the child is wri
 LAST: dict = {}  # last analyse result, for the developer view only
 
 
-def page_words(text_id: str) -> list[str]:
+def page_words(text_id: str, first_sentence: int = 0, n_sentences: int = 0) -> list[str]:
+    """Reference words of a text; optionally only the n sentences shown on screen (0 = all)."""
     t = TEXTS.get(text_id)
     if not t:
         raise HTTPException(404, f"unknown text {text_id}")
-    return [w["w"] + w.get("p", "") for s in t["sentences"] for w in s["words"]]
+    sents = t["sentences"][first_sentence:first_sentence + n_sentences] if n_sentences > 0 else t["sentences"]
+    return [w["w"] + w.get("p", "") for s in sents for w in s["words"]]
 
 
 def to_wav16k(data: bytes) -> bytes:
@@ -90,8 +92,10 @@ async def analyse(
     text_id: str = Form(...),
     reading_no: int = Form(1),
     session: str = Form(""),
+    first_sentence: int = Form(0),
+    n_sentences: int = Form(0),
 ) -> dict:
-    ref = page_words(text_id)
+    ref = page_words(text_id, first_sentence, n_sentences)
     wav = to_wav16k(await audio.read())
     t0 = time.time()
     tr = lemonade.transcribe(wav)

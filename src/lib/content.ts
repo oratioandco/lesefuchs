@@ -52,3 +52,8 @@ export function phrase(key: string, vars: Record<string, string> = {}): string {
   if (!variants || variants.length === 0) return "";
   return variants[0].replace(/\{(\w+)\}/g, (_, name: string) => vars[name] ?? "");
 }
+
+/** Same normalisation as the backend (server/align.py norm): lower case, letters only. */
+export function normWord(w: string): string {
+  return w.toLowerCase().replace(/[^\wäöüß]/g, "");
+}

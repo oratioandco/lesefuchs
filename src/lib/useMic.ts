@@ -2,6 +2,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export type MicState = "idle" | "requesting" | "recording" | "denied" | "error";
 
+/** Last chunk of the recording is flushed on stop; the blob is only ever sent to the local backend. */
+function stopRecorder(rec: MediaRecorder | null, chunks: Blob[]): Promise<Blob> {
+  return new Promise((resolve) => {
+    if (!rec || rec.state === "inactive") return resolve(new Blob(chunks));
+    rec.onstop = () => resolve(new Blob(chunks, { type: rec.mimeType || "audio/webm" }));
+    rec.stop();
+  });
+}
+
 type AudioContextCtor = typeof AudioContext;
 
 /**
@@ -15,6 +24,8 @@ export function useMic() {
   const streamRef = useRef<MediaStream | null>(null);
   const contextRef = useRef<AudioContext | null>(null);
   const frameRef = useRef<number | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
 
   const release = useCallback(() => {
     if (frameRef.current !== null) {
@@ -30,10 +41,15 @@ export function useMic() {
     }
   }, []);
 
-  const stop = useCallback(() => {
+  /** Stops listening and resolves with the recording (empty blob if nothing was recorded). */
+  const stop = useCallback(async (): Promise<Blob> => {
+    const blob = await stopRecorder(recorderRef.current, chunksRef.current);
+    recorderRef.current = null;
+    chunksRef.current = [];
     release();
     setLevel(0);
     setState("idle");
+    return blob;
   }, [release]);
 
   const start = useCallback(async () => {
@@ -46,9 +62,18 @@ export function useMic() {
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
+        // raw audio: browser noise suppression smears consonants and hurts Whisper on children's speech
+        audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
       streamRef.current = stream;
+
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data.size) chunksRef.current.push(e.data);
+      };
+      recorder.start();
+      recorderRef.current = recorder;
 
       const AudioCtx: AudioContextCtor =
         window.AudioContext ??

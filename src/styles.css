@@ -33,6 +33,16 @@ button { font: inherit; }
   object-fit: cover;
 }
 
+.stage__forest--video {
+  opacity: 0;
+  transition: opacity var(--t-slow) linear;
+  pointer-events: none;
+}
+
+.stage__forest--on {
+  opacity: 1;
+}
+
 .stage__wash {
   position: absolute;
   inset: 0;
@@ -84,7 +94,6 @@ button { font: inherit; }
 
 /* ---------- reading area ---------- */
 .reading {
-  position: relative;
   z-index: 1;
   display: flex;
   flex: 1;
@@ -96,8 +105,10 @@ button { font: inherit; }
 }
 
 .reading-card {
+  position: relative;
+  z-index: 1;
   flex: 0 1 760px;
-  max-width: 62%;
+  max-width: 44%;
   padding: var(--s6) var(--s7);
   border-radius: var(--r-lg);
   background: var(--paper);
@@ -129,20 +140,39 @@ button { font: inherit; }
   white-space: pre-wrap;
 }
 
+/* Entrance: the card (box) rises and fades in once; its text is fixed inside it and does not
+   animate by itself. Ready in 600 ms, before the child reads. */
+.reading-card {
+  animation: card-in var(--t-slow) var(--ease-out) both;
+}
+
+@keyframes card-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ---------- fox ---------- */
+/* The fox sits on the stump in the middle of the forest (stump top is at about 71% of the stage). */
 .reading__friend {
-  display: flex;
-  flex: 0 1 360px;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s4);
-  min-width: 0;
-  align-self: center;
-  padding-right: var(--s4);
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 71%;
+  display: block;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
 }
 
 .fox-line {
-  width: 100%;
+  position: absolute;
+  left: 78%;
+  top: 8%;
+  width: 280px;
   max-width: 320px;
   margin: 0;
   padding: var(--s4) var(--s5);
@@ -292,10 +322,16 @@ button { font: inherit; }
     padding: var(--s5);
   }
   .reading__friend {
+    position: static;
     flex: none;
     align-self: center;
-    padding-right: 0;
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s4);
   }
+  .fox-line { position: static; width: 100%; }
   .fox { width: min(220px, 48vw); }
   .fox-line { max-width: none; }
   .actions { padding: var(--s3) var(--s5) var(--s5); }
@@ -309,6 +345,7 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .fox__layer { transition-duration: 150ms; }
+  .reading-card { animation-name: card-fade; animation-duration: 150ms; }
   .status--recording .status__dot { animation: none; }
   .record__ring { transition: none; }
   .record:hover { transform: none; }
