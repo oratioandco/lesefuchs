@@ -8,7 +8,8 @@ export class Recorder {
 
   async start(): Promise<void> {
     this.stream = await navigator.mediaDevices.getUserMedia({
-      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
+      audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+      // raw audio: browser noise suppression smears consonants and hurts Whisper on children's speech
     });
     this.chunks = [];
     this.rec = new MediaRecorder(this.stream);
