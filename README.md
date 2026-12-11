@@ -3,7 +3,7 @@
 <p align="center"><b>Primary-school children read aloud to a felt fox. The laptop hears which words were hard and turns them into syllable magic. Nothing leaves the device.</b></p>
 
 <p align="center">
-  <img src="docs/images/app-start.png" width="820" alt="Lesefuchs start screen: the felt fox sits on a stump in the forest next to the reading card „Der Uhu“ and a „Los geht's“ button">
+  <img src="docs/images/readme/app-start.jpg" width="820" alt="Lesefuchs start screen: the felt fox sits on a stump in the forest next to the reading card „Der Uhu“ and a „Los geht's“ button">
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@ An app could listen. But a child's voice and reading errors are sensitive data. 
 Lesefuchs is the reading coach every weak reader needs: a felt fox who reads first, listens closely and is never disappointed. Every page follows the same small ritual.
 
 <p align="center">
-  <img src="assets/characters/fox-read.png" width="200" alt="The felt fox reading from a book">
+  <img src="docs/images/readme/fox-read.png" width="200" alt="The felt fox reading from a book">
 </p>
 
 | | What happens |
@@ -45,13 +45,13 @@ Lesefuchs is the reading coach every weak reader needs: a felt fox who reads fir
 
 <table>
   <tr>
-    <td align="center"><img src="assets/scene/forest-0.jpg" width="400" alt="The forest asleep: dark and still"><br><sub><b>Asleep</b>: before the first reading</sub></td>
-    <td align="center"><img src="assets/scene/forest-2.jpg" width="400" alt="The forest awake: glowing and alive"><br><sub><b>Awake</b>: after the rereads</sub></td>
+    <td align="center"><img src="docs/images/readme/forest-0.jpg" width="400" alt="The forest asleep: dark and still"><br><sub><b>Asleep</b>: before the first reading</sub></td>
+    <td align="center"><img src="docs/images/readme/forest-2.jpg" width="400" alt="The forest awake: glowing and alive"><br><sub><b>Awake</b>: after the rereads</sub></td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/images/demo-forest.png" width="820" alt="Forest scene with the reading card during the demo">
+  <img src="docs/images/readme/demo-forest.jpg" width="820" alt="Forest scene with the reading card during the demo">
 </p>
 
 > **Status at submission:** the full page loop runs in the app: the fox reads first, the child reads (live waveform), hard words glow gold, the Silbenzauber card replaces the page and speaks the syllables, then the page is read again and the forest wakes. The adult and teacher views are concepts (mockups with sample data, below).
@@ -99,13 +99,13 @@ Full system diagram, page sequence and the rules built into the loop: [`docs/arc
 The Leseband gives teachers feedback every 4–6 weeks. Lesefuchs could give it after every session. These screens are a concept with sample data, not part of the hackathon build.
 
 <p align="center">
-  <img src="docs/images/teacher-class.png" width="820" alt="Teacher view of a class (concept, sample data)">
+  <img src="docs/images/readme/teacher-class.jpg" width="820" alt="Teacher view of a class (concept, sample data)">
 </p>
 
 **Class view:** the whole class at a glance, so the teacher sees who needs attention this week.
 
 <p align="center">
-  <img src="docs/images/teacher-student.png" width="820" alt="Teacher view of one student (concept, sample data)">
+  <img src="docs/images/readme/teacher-student.jpg" width="820" alt="Teacher view of one student (concept, sample data)">
 </p>
 
 **Student view:** one child's practice words, words per minute and accuracy over time. A progress measure, not a diagnosis.
@@ -129,7 +129,7 @@ The Leseband gives teachers feedback every 4–6 weeks. Lesefuchs could give it 
 Built at **Local Hack for Local AI, Copernicus Berlin × AMD**, 11 December 2026.
 
 <p align="center">
-  <img src="assets/characters/fox-cheer.png" width="180" alt="The felt fox cheering">
+  <img src="docs/images/readme/fox-cheer.png" width="180" alt="The felt fox cheering">
 </p>
 
 ---
