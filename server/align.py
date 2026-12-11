@@ -62,7 +62,7 @@ def levenshtein(ref: list[str], hyp: list[str]) -> list[tuple[str, int | None, i
     n, m = len(ref), len(hyp)
     D = np.zeros((n + 1, m + 1))
     D[:, 0] = np.arange(n + 1)
-    D[0, :] = np.arange(m + 1)
+    D[0, :] = 0  # free leading insertions: talk before the page starts ("check, check") is ignored
     for i in range(1, n + 1):
         for j in range(1, m + 1):
             s = 0.0 if ref[i - 1] == hyp[j - 1] else (0.6 if _sim(ref[i - 1], hyp[j - 1]) > 0.4 else 1.0)
@@ -75,6 +75,8 @@ def levenshtein(ref: list[str], hyp: list[str]) -> list[tuple[str, int | None, i
                 ops.append(("ok" if s == 0 else "sub", i - 1, j - 1)); i -= 1; j -= 1; continue
         if i > 0 and D[i, j] == D[i - 1, j] + 1:
             ops.append(("del", i - 1, None)); i -= 1; continue
+        if i == 0:
+            ops.append(("ins", None, j - 1)); j -= 1; continue
         ops.append(("ins", None, j - 1)); j -= 1
     return ops[::-1]
 
@@ -138,16 +140,30 @@ def analyse(ref_words: list[str], hyp: list[dict], wav: bytes) -> dict:
         s += 0.3 if w["conf"] < 0.6 and w["op"] != "del" else 0
         return s
 
-    # two signals or nothing: an error alone counts only for long words (articles and short words need a second signal)
-    cands = [w for w in words if score(w) >= 1.25 or (w["op"] in ("sub", "del") and len(norm(w["ref"])) >= 6)]
+    # two signals or nothing (checked against an adult's ear review of 5 readings: errors with a pause before them
+    # were all real; Whisper errors alone were mostly false alarms). Long words with a very unsure transcript also count.
+    sentence_start = {w["i"] for w in words if w["i"] == 0 or re.search(r"[.!?:“\"]$", ref_words[w["i"] - 1])}
+
+    def sure(w: dict) -> bool:
+        # a long hesitation inside a sentence before a long word: the child got stuck there, even if it then came out right
+        if w["op"] in ("ok", "repeat") and w["pause_before"] >= 1.0 and len(norm(w["ref"])) >= 6 and w["i"] not in sentence_start:
+            return True
+        if w["op"] not in ("sub", "del"):
+            return False
+        return w["pause_before"] >= PAUSE_S or (w["op"] == "sub" and w["conf"] < 0.6 and len(norm(w["ref"])) >= 8)
+    cands = [w for w in words if sure(w)]
     tricky, seen = [], set()
     for w in sorted(cands, key=score, reverse=True):
         k = norm(w["ref"])
         if k not in seen:
             seen.add(k); tricky.append(re.sub(r"[^\wäöüßÄÖÜ-]", "", w["ref"]))
+    # bad audio (noisy room, mic far away): Whisper invents a different text. Then never blame the child.
+    confs = [w["conf"] for w in words if w["op"] != "del"]
+    low_quality = (1 - n_err / max(1, len(ref))) < 0.6 or (bool(confs) and float(np.median(confs)) < 0.5)
     return {
         "words": words,
-        "tricky": tricky[:3],
+        "tricky": [] if low_quality else tricky[:3],
+        "quality": "low" if low_quality else "ok",
         "wpm": round(n_read / dur * 60) if dur > 1 else 0,
         "accuracy": round(1 - n_err / max(1, len(ref)), 3),
         "duration_s": round(dur, 1),

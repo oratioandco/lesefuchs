@@ -51,6 +51,10 @@ def phrase(step: dict, res: dict, phrases: dict, prev: dict | None = None) -> di
 
 
 def decide(res: dict, reading_no: int, practiced: list[str], phrases: dict, must_reread: bool = False) -> dict:
+    if res.get("quality") == "low":  # we did not hear the child well: ask again, never mark words
+        opts = phrases.get("no_audio_heard", ["Ich habe dich nicht gut gehört. Liest du es mir noch einmal vor?"])
+        return {"_type": "reread", "phrase_key": "no_audio_heard", "phrase_vars": {},
+                "phrase": random.choice(opts) if isinstance(opts, list) else opts, "source": "rules", "reason": "audio quality too low"}
     fallback = rules(res, reading_no, practiced, must_reread)
     if must_reread and reading_no < 3:
         return {**phrase(fallback, res, phrases), "source": "rules", "reason": "practice done, read the page again"}
