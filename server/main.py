@@ -26,6 +26,7 @@ PHRASES = json.loads((ROOT / "assets/content/phrases.json").read_text())
 
 app = FastAPI(title="Lesefuchs")
 SESSIONS: dict[str, dict] = {}  # in memory only: nothing about the child is written to disk
+LAST: dict = {}  # last analyse result, for the developer view only
 
 
 def page_words(text_id: str) -> list[str]:
@@ -85,6 +86,7 @@ async def analyse(
     result = align.analyse(ref, hyp, wav)
     result["asr_s"] = round(time.time() - t0, 1)
     result["transcript"] = " ".join(h["w"] for h in hyp)
+    LAST.clear(); LAST.update(result)
     if session:
         s = SESSIONS.setdefault(session, {"text_id": text_id, "readings": [], "practiced": []})
         s["spelled_since_read"] = False
@@ -124,3 +126,12 @@ def adult(session: str) -> dict:
         "practice_words": s["practiced"],
         "pauses": r[-1]["pauses"] if r else 0,
     }
+
+
+@app.get("/api/debug/last")
+def debug_last() -> dict:
+    """Ranked view of the last reading: every word with an error, pause or repeat, most suspicious first."""
+    ws = [w for w in LAST.get("words", []) if w["op"] != "ok" or w["pause_before"]]
+    rank = lambda w: ({"sub": 2, "del": 1.6, "repeat": 1}.get(w["op"], 0) + (1.5 if w["pause_before"] else 0) + (0.5 if w["conf"] < 0.6 else 0))
+    return {"tricky": LAST.get("tricky", []), "transcript": LAST.get("transcript", ""),
+            "ranked": sorted(({**w, "score": round(rank(w), 2)} for w in ws), key=lambda w: -w["score"])}
