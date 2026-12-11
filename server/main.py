@@ -87,6 +87,7 @@ async def analyse(
     result["transcript"] = " ".join(h["w"] for h in hyp)
     if session:
         s = SESSIONS.setdefault(session, {"text_id": text_id, "readings": [], "practiced": []})
+        s["spelled_since_read"] = False
         s["readings"].append({"reading_no": reading_no, **{k: result[k] for k in ("wpm", "accuracy", "tricky", "pauses")}})
     return result
 
@@ -95,9 +96,14 @@ async def analyse(
 def next_step(body: dict) -> dict:
     sess = SESSIONS.get(body.get("session", ""))
     practiced = body.get("history") or (sess or {}).get("practiced", [])
-    step = orchestrator.decide(body.get("analyse_result") or {}, int(body.get("reading_no", 1)), practiced, PHRASES["child"])
+    res = body.get("analyse_result") or {}
+    todo_left = [w for w in res.get("tricky", []) if w not in practiced]
+    # after practice: one more word if any is left (max 2 per page), else read the page again
+    must_reread = bool(sess and sess.get("spelled_since_read") and (not todo_left or len(practiced) >= 2))
+    step = orchestrator.decide(res, int(body.get("reading_no", 1)), practiced, PHRASES["child"], must_reread)
     if sess is not None and step.get("_type") == "spell" and step.get("word"):
         sess["practiced"].append(step["word"])
+        sess["spelled_since_read"] = True
     return step
 
 

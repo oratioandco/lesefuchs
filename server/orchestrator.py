@@ -26,7 +26,9 @@ Regeln: Höchstens 2 Wörter pro Seite üben. Nach dem Üben die Seite noch einm
 Antworte nur mit JSON: {"_type": ..., "word": ..., "reason": "kurz"}"""
 
 
-def rules(res: dict, reading_no: int, practiced: list[str]) -> dict:
+def rules(res: dict, reading_no: int, practiced: list[str], must_reread: bool = False) -> dict:
+    if must_reread and reading_no < 3:
+        return {"_type": "reread"}  # practice is followed by reading the page again (repeated reading)
     todo = [w for w in res.get("tricky", []) if w not in practiced]
     if reading_no >= 3 or (res.get("accuracy", 0) >= 0.97 and not todo):
         return {"_type": "freed"}
@@ -48,8 +50,10 @@ def phrase(step: dict, res: dict, phrases: dict, prev: dict | None = None) -> di
     return {**step, "phrase_key": key, "phrase_vars": vars_, "phrase": text.format(**vars_)}
 
 
-def decide(res: dict, reading_no: int, practiced: list[str], phrases: dict) -> dict:
-    fallback = rules(res, reading_no, practiced)
+def decide(res: dict, reading_no: int, practiced: list[str], phrases: dict, must_reread: bool = False) -> dict:
+    fallback = rules(res, reading_no, practiced, must_reread)
+    if must_reread and reading_no < 3:
+        return {**phrase(fallback, res, phrases), "source": "rules", "reason": "practice done, read the page again"}
     summary = {
         "reading_no": reading_no,
         "accuracy": res.get("accuracy"),
