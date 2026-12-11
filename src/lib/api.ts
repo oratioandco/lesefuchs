@@ -3,7 +3,7 @@
 export type Op = "ok" | "sub" | "del" | "repeat";
 export interface WordResult { i: number; ref: string; heard: string; op: Op; t: number | null; pause_before: number; conf: number }
 export interface AnalyseResult {
-  words: WordResult[]; tricky: string[]; wpm: number; accuracy: number;
+  words: WordResult[]; tricky: string[]; quality: "ok" | "low"; wpm: number; accuracy: number;
   duration_s: number; pauses: number; asr_s: number; transcript: string;
 }
 export interface NextStep {
@@ -26,12 +26,19 @@ export const newSession = (text_id: string) =>
     .then(json<{ session: string }>).then((r) => r.session);
 
 /** Send a finished reading (any browser audio format; the server converts to 16 kHz WAV). */
-export function analyse(audio: Blob, text_id: string, reading_no: number, session: string) {
+export function analyse(
+  audio: Blob, text_id: string, reading_no: number, session = "",
+  lines?: { first: number; count: number },
+) {
   const f = new FormData();
   f.append("audio", audio, "reading.webm");
   f.append("text_id", text_id);
   f.append("reading_no", String(reading_no));
   f.append("session", session);
+  if (lines) {
+    f.append("first_sentence", String(lines.first));
+    f.append("n_sentences", String(lines.count));
+  }
   return fetch("/api/analyse", { method: "POST", body: f }).then(json<AnalyseResult>);
 }
 
