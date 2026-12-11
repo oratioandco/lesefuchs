@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lesefuchs: Geschafft</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;family=Nunito:wght@800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.bg{background:url(/_blob/8ba600354a1418f4918725101a5a8e0c) center/cover no-repeat}
+a{color:inherit;text-decoration:none}
+a.btn:hover{filter:brightness(1.06)}
+@keyframes rise{0%{transform:translateY(30px);opacity:0}100%{transform:none;opacity:1}}
+</style>
+</helmet>
+<div class="bg" style="width:1280px;height:800px;position:relative;overflow:hidden;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;color:#1F3A2C">
+  <div style="position:absolute;top:28px;left:32px;right:32px;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-family:Nunito,sans-serif;font-weight:900;font-size:28px;color:#F7F0E2">Lesefuchs</div>
+    <div style="display:flex;gap:10px;align-items:center;background:rgba(31,58,44,0.72);color:#F7F0E2;border-radius:999px;padding:10px 16px;font-size:16px">
+      <span style="font-weight:700">Der Wald leuchtet</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#F2B33D"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#F2B33D"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#F2B33D"/></svg>
+    </div>
+  </div>
+
+  <img src="/_blob/03a014f7f21b233b3e89af49c4b3737b" alt="Der Fuchs jubelt im goldenen Licht" style="position:absolute;left:440px;top:210px;width:400px;height:400px;object-fit:contain;animation:rise .8s ease-out both">
+
+  <div style="position:absolute;left:0;right:0;top:96px;display:flex;justify-content:center">
+    <div style="background:#FFFBF2;border-radius:32px;padding:22px 40px;box-shadow:0 12px 34px rgba(0,0,0,0.28);text-align:center">
+      <div style="font-family:Nunito,sans-serif;font-weight:900;font-size:46px;line-height:1.1">Geschafft! Der Wald ist wach.</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:60px;top:300px;width:320px;background:rgba(255,251,242,0.95);border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:16px;color:#3d5446;font-weight:700">Das klappt jetzt</div>
+    <p style="margin:0;font-size:22px;line-height:1.4">Beim zweiten Mal ging „zwischen“ schon viel leichter.</p>
+  </div>
+
+  <div style="position:absolute;right:60px;top:300px;width:320px;background:rgba(255,251,242,0.95);border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:12px">
+    <div style="font-size:16px;color:#3d5446;font-weight:700">Neu in deinem Zauberbuch</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:22px;font-weight:700">
+      <span style="background:#F7F0E2;border-radius:12px;padding:6px 12px"><span style="color:#2F5F9E">zähl</span>·<span style="color:#A0620B">te</span></span>
+      <span style="background:#F7F0E2;border-radius:12px;padding:6px 12px"><span style="color:#2F5F9E">zwi</span>·<span style="color:#A0620B">schen</span></span>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;gap:24px">
+    <a class="btn" href="Main.dc.html" style="background:#F2B33D;border-radius:999px;padding:20px 36px;font-family:Nunito,sans-serif;font-weight:900;font-size:24px;min-height:44px">Nächste Geschichte</a>
+    <a class="btn" href="Parents.dc.html" style="display:flex;align-items:center;gap:10px;background:rgba(31,58,44,0.82);color:#F7F0E2;border-radius:999px;padding:20px 28px;font-size:18px;min-height:44px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      Für Eltern
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

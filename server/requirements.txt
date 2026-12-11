@@ -1,0 +1,9 @@
+# pip install -r server/requirements.txt   (offline: Tobias has the wheels on the prep laptop / SSD)
+fastapi
+uvicorn
+python-multipart
+httpx
+openai
+pyphen
+soundfile
+numpy

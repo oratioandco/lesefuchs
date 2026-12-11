@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Lesefuchs: multiplane forest</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../assets/ui/tokens.css">
+<!-- Design reference made before the event (prepared asset). The app's scene component is built on the day from these assets. -->
+<style>
+ body{margin:0;background:#0d1a12;color:var(--cream);font-family:var(--font-read)}
+ .stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;margin:0 auto;overflow:hidden;background:#13221a}
+ .plane{position:absolute;inset:-4%;will-change:transform}
+ .plane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ /* awake art is revealed through a mask: one pool of light per lit lantern, then the whole forest (JS writes --mask) */
+ .plane .awake{-webkit-mask-image:var(--mask);mask-image:var(--mask)}
+ .glow{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--s,0));border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+   background:radial-gradient(closest-side,rgb(255 200 110/.55),rgb(255 170 70/.18) 45%,transparent);transition:transform .9s cubic-bezier(.2,1.6,.4,1);animation:flicker 2.6s ease-in-out infinite alternate}
+ @keyframes flicker{50%{opacity:.82}to{opacity:1}}
+ .mist{position:absolute;inset:-4%;pointer-events:none;opacity:calc(.55 - .55*var(--w));
+   background:radial-gradient(60% 30% at 30% 60%,rgb(170 200 230/.35),transparent 70%),radial-gradient(50% 25% at 75% 55%,rgb(170 200 230/.3),transparent 70%);
+   animation:drift 18s ease-in-out infinite alternate}
+ @keyframes drift{to{transform:translateX(4%)}}
+ /* characters: graded to the scene light by an SVG colour matrix (JS), feet fade a little into the moss */
+ .char{position:absolute;filter:url(#night);-webkit-mask-image:linear-gradient(#000 84%,transparent 89%);mask-image:linear-gradient(#000 84%,transparent 89%)}
+ .fox{transition:opacity .22s linear}
+ .shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgb(10 6 2/.55),rgb(10 6 2/.2) 60%,transparent)}
+ .bookglow{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .8s;
+   background:radial-gradient(closest-side,rgb(255 210 130/.5),transparent)}
+ #sq{opacity:0;transform:translateY(-12%);transition:opacity 1.2s,transform 1.2s cubic-bezier(.2,1.4,.4,1)}
+ #sq.on{opacity:1;transform:none}
+ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ .grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:rgb(70 100 160);opacity:calc(.28 - .28*var(--w))}
+ .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:12px}
+ button{font:700 16px var(--font-display);background:var(--cream);color:var(--forest-ink);border:0;border-radius:var(--r-pill);padding:10px 16px;min-height:var(--tap);cursor:pointer}
+ button[aria-pressed=true]{background:var(--amber)}
+ input[type=range]{width:240px}
+ .note{max-width:900px;margin:0 auto;padding:0 16px 24px;font-size:15px;color:#cfd8cf}
+ @media (prefers-reduced-motion: reduce){.glow{animation:none;transition:none}.mist{animation:none}#sq{transition:opacity .3s}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="night" color-interpolation-filters="sRGB"><feColorMatrix id="nightM" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
+<div class="stage" id="stage" style="--w:0">
+  <div class="plane" data-d="0.4"><img src="../../assets/scene/layers/asleep-back.webp" alt=""><img class="awake" src="../../assets/scene/layers/awake-back.webp" alt=""><div id="glows"></div></div>
+  <div class="mist"></div>
+  <div class="plane" data-d="1"><img src="../../assets/scene/layers/asleep-mid.webp" alt=""><img class="awake" src="../../assets/scene/layers/awake-mid.webp" alt="">
+    <div class="shadow" style="left:45.5%;top:63.6%;width:9%;height:2.6%"></div>
+    <video class="char fox" id="foxA" style="left:43%;top:43.4%;width:14%" muted playsinline></video>
+    <video class="char fox" id="foxB" style="left:43%;top:43.4%;width:14%;opacity:0" muted playsinline></video>
+    <div class="bookglow" id="bookglow" style="left:45%;top:51%;width:7%;height:9%"></div>
+    <video class="char" id="hog" style="left:7%;top:73%;width:8%" muted loop playsinline autoplay></video>
+    <video class="char" id="sq" style="left:74%;top:45.5%;width:6%" muted loop playsinline autoplay></video>
+  </div>
+  <canvas id="ff"></canvas>
+  <div class="plane" data-d="2.2"><img src="../../assets/scene/layers/asleep-near.webp" alt=""><img class="awake" src="../../assets/scene/layers/awake-near.webp" alt=""></div>
+  <div class="grade"></div>
+</div>
+<div class="bar">
+  <button onclick="step(-1)">−</button>
+  <label>Wald wach <input type="range" id="w" min="0" max="1" step="0.01" value="0"></label>
+  <button onclick="step(1)">Satz gelesen (+)</button>
+  <span id="states"></span>
+</div>
+<p class="note">Multiplane prototype (design reference, made before the event). Back, mid and near planes move with the pointer. Each read sentence lights one lantern: it flickers on like a catching wick, throws sparks, releases a few fireflies, and a pool of warm light spreads around it. Mushrooms glow up last. Only when every light is on does the whole clearing bloom. The fox switches states through short transition clips that start and end on the loop poses, so changes blend instead of jumping. Characters are graded to the scene light.</p>
+<script>
+const A='../assets/', safari=/^((?!chrome|android).)*safari/i.test(navigator.userAgent), ext=safari?'mov':'webm';
+const S=document.getElementById('stage'), W=document.getElementById('w'), $=id=>document.getElementById(id);
+const ch=k=>A+'characters/'+k+'.'+ext;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- lanterns: positions in plane % (from forest-2), lit nearest-to-fox first; the last points are glowing mushrooms
+const LIGHTS=[[41.7,30.2],[33.7,29.4],[68.3,27.3],[21.8,35],[75.3,31.2],[7.6,36],[80.8,37.8],[96.2,39.6],[77,56],[8,77],[91,82]];
+LIGHTS.forEach(([x,y])=>{const g=document.createElement('div');g.className='glow';g.style.left=x+'%';g.style.top=y+'%';$('glows').appendChild(g)});
+const glows=[...document.querySelectorAll('.glow')];
+const smooth=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+const N=LIGHTS.length, MUSH=3;               // the last 3 points are mushroom clusters: they glow up softly, no flicker
+const lit=new Array(N).fill(null);           // ignition time per light, null = dark
+let finaleAt=null, nextIgnite=0;
+// ignition flicker: on, almost off, on, dim, on (ms) like a wick catching
+const FLICK=[[0,1],[70,.15],[150,1],[230,.35],[300,1]];
+const flick=dt=>{let a=0;for(const [t,v] of FLICK) if(dt>=t) a=v; return a};
+const easeOut=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+function updateLights(now){
+  const want=Math.min(N,Math.floor(target*(N+1)+1e-6));
+  for(let i=N-1;i>=want;i--) if(lit[i]!=null){lit[i]=null; glows[i].style.setProperty('--s',0)}
+  for(let i=0;i<want;i++) if(lit[i]==null && now>=nextIgnite){lit[i]=now; nextIgnite=now+450; glows[i].style.setProperty('--s',1); burst(i); break}
+  if(want===N && lit.every(v=>v!=null)){ if(finaleAt==null) finaleAt=now+600 } else finaleAt=null;
+  const parts=LIGHTS.map(([x,y],i)=>{
+    if(lit[i]==null) return 'linear-gradient(transparent,transparent)';
+    const dt=now-lit[i], m=i>=N-MUSH;
+    const core=reduce?1:m?easeOut(dt/900):flick(dt), halo=reduce?1:easeOut((dt-120)/1800);
+    glows[i].style.opacity=core;
+    const rc=m?4:2.6, rh=(m?9:11)*halo;
+    return `radial-gradient(circle at ${x}% ${y}%,rgb(0 0 0/${core}) ${rc}%,rgb(0 0 0/${(.85*halo).toFixed(3)}) ${Math.max(rc+.1,rh*.45).toFixed(2)}%,transparent ${Math.max(rc+.2,rh).toFixed(2)}%)`});
+  const g=finaleAt==null?0:reduce?1:smooth(0,2600,now-finaleAt);
+  parts.push(`linear-gradient(rgb(0 0 0/${g.toFixed(3)}),rgb(0 0 0/${g.toFixed(3)}))`);
+  S.style.setProperty('--mask',parts.join(','));
+  return lit.filter(v=>v!=null).length;
+}
+// sparks and new fireflies leave each light as it catches
+const sparks=[], born=[];
+function stagePos(i){const [x,y]=LIGHTS[i], d=i>=N-MUSH?1:.4; return [(-4+x*1.08-px*d*1.2*1.08)/100,(-4+y*1.08-py*d*.8*1.08)/100]}
+function burst(i){ if(reduce) return; const [x,y]=stagePos(i), t=performance.now();
+  for(let k=0;k<14;k++){const a=Math.random()*6.28, v=.0006+Math.random()*.0012; sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.0008,t})}
+  for(let k=0;k<5;k++) born.push({ox:x,oy:y,x:Math.min(.95,Math.max(.05,x+(Math.random()-.5)*.3)),y:Math.min(.85,Math.max(.15,y+(Math.random()-.2)*.3)),p:Math.random()*6.28,s:.3+Math.random()*.7,t});
+}
+
+// ---- character light: night (blue, dark, desaturated) to warm evening, as one colour matrix
+function grade(w){
+  const s=.55+.5*w, R=.55+.5*w, G=.62+.38*w, B=.82+.06*w, lr=.2126, lg=.7152, lb=.0722;
+  const m=[[lr*(1-s)+s,lg*(1-s),lb*(1-s)],[lr*(1-s),lg*(1-s)+s,lb*(1-s)],[lr*(1-s),lg*(1-s),lb*(1-s)+s]];
+  const k=[R,G,B], off=[0,.01*(1-w),.045*(1-w)];
+  $('nightM').setAttribute('values',m.map((row,i)=>row.map(v=>(v*k[i]).toFixed(3)).join(' ')+' 0 '+off[i].toFixed(3)).join(' ')+' 0 0 0 1 0');
+}
+
+// ---- fox: two stacked videos, crossfade; transition clips (start pose -> end pose) between loops
+const TRANS={'read>handover':1,'handover>listen':1,'listen>cheer':1,'cheer>listen':1,'listen>read':1};
+let cur=$('foxA'), nxt=$('foxB'), foxState=null, busy=Promise.resolve();
+function show(src,loop,rate=1){return new Promise(res=>{
+  nxt.loop=loop; nxt.src=src; nxt.playbackRate=rate;
+  nxt.addEventListener('playing',function on(){nxt.removeEventListener('playing',on);
+    nxt.style.opacity=1; cur.style.opacity=0; const old=cur; cur=nxt; nxt=old; setTimeout(()=>{if(old!==cur) old.pause()},250); res(cur)},{once:false});
+  nxt.play().catch(()=>res(cur))})}
+function ended(v){return new Promise(r=>v.addEventListener('ended',r,{once:true}))}
+function fox(to){busy=busy.then(async()=>{
+  if(to===foxState) return; const from=foxState; foxState=to; paintStates();
+  $('bookglow').style.opacity=(to==='read'?.9:to==='handover'?.6:.25);
+  if(from && TRANS[from+'>'+to] && !reduce){const v=await show(ch(`fox-${from}-to-${to}`),false,1.8); await ended(v)}
+  await show(ch('fox-'+to),true)})}
+const STATES=['read','handover','listen','cheer'];
+function paintStates(){$('states').innerHTML=STATES.map(s=>`<button aria-pressed="${s===foxState}" onclick="fox('${s}')">${s}</button>`).join('')}
+fox('read');
+$('hog').src=ch('hedgehog-sleep'); $('sq').src=ch('squirrel');
+
+// ---- wake value, parallax, fireflies
+let target=+(new URLSearchParams(location.search).get("w")||0), w=target; W.value=target; W.oninput=()=>target=+W.value;
+function step(s){target=Math.max(0,Math.min(1,+(target+s/(LIGHTS.length+1)).toFixed(3))); W.value=target; if(s>0&&foxState==='listen'){fox('cheer'); setTimeout(()=>fox('listen'),2600)}}
+let px=0,py=0,mx=0,my=0; S.addEventListener('pointermove',e=>{const r=S.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5});
+S.addEventListener('pointerleave',()=>{mx=0;my=0});
+const planes=[...S.querySelectorAll('.plane')], cv=$('ff'), cx=cv.getContext('2d');
+const flies=Array.from({length:60},()=>({x:Math.random(),y:.15+Math.random()*.7,p:Math.random()*6.28,s:.3+Math.random()*.7}));
+let lastW=-1;
+function frame(t){
+  w+=(target-w)*(reduce?.2:.03); S.style.setProperty('--w',w.toFixed(3));
+  const nLit=updateLights(t);
+  if(Math.abs(w-lastW)>.0005){lastW=w; grade(w)}
+  { const hog=$('hog'), awake=hog.src.includes('awake'); if(nLit>=3!==awake) hog.src=ch(nLit>=3?'hedgehog-awake':'hedgehog-sleep');
+    $('sq').classList.toggle('on',nLit>=7) }
+  const dx=reduce?0:mx+Math.sin(t/7000)*.25, dy=reduce?0:my*.4+Math.sin(t/9000)*.1; px+=(dx-px)*.05; py+=(dy-py)*.05;
+  for(const p of planes){const d=+p.dataset.d; p.style.transform=`translate3d(${-px*d*1.2}%,${-py*d*0.8}%,0)`}
+  cv.width=cv.clientWidth; cv.height=cv.clientHeight; const W2=cv.width, H2=cv.height;
+  const dot=(x,y,r,a)=>{const g=cx.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,`rgba(255,220,120,${a})`); g.addColorStop(1,'rgba(255,200,80,0)'); cx.fillStyle=g; cx.beginPath(); cx.arc(x,y,r,0,6.28); cx.fill()};
+  const nAmb=finaleAt==null?0:Math.round(flies.length*smooth(0,3000,t-finaleAt));   // ambient swarm only in the finale
+  for(let i=0;i<nAmb;i++){const f=flies[i], a=(Math.sin(t/600*f.s+f.p)+1)/2;
+    dot((f.x+Math.sin(t/4000*f.s+f.p)*.02-px*.015)*W2,(f.y+Math.cos(t/5000*f.s+f.p)*.02)*H2,8,.9*a)}
+  for(let i=born.length-1;i>=0;i--){const f=born[i], k=easeOut((t-f.t)/3200), a=(Math.sin(t/600*f.s+f.p)+1)/2*.8+.2;
+    if(lit.filter(v=>v!=null).length===0){born.splice(i,1);continue}
+    dot((f.ox+(f.x-f.ox)*k+Math.sin(t/4000*f.s+f.p)*.015*k)*W2,(f.oy+(f.y-f.oy)*k+Math.cos(t/5000*f.s+f.p)*.015*k)*H2,7,.85*a)}
+  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i], age=t-p.t; if(age>900){sparks.splice(i,1);continue}
+    dot((p.x+p.vx*age)*W2,(p.y+p.vy*age+.0000006*age*age)*H2,4,1-age/900)}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

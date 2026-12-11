@@ -19,7 +19,7 @@ One 16:9 stage, full-bleed forest. Everything for the child sits on top of it.
 ```
 - The text never moves, scales or animates. Characters move beside it.
 - One animation at a time. While the mic records or TTS speaks: no sound, creatures pause.
-- Parent view is a separate plain screen (`--bg`, `--ink`), reached by a small „Für Erwachsene“ link (teacher or parent), never from a child flow.
+- The adult view (teacher or parent) is a separate plain screen (`--bg`, `--ink`), reached by a small „Für Erwachsene“ link (teacher or parent), never from a child flow.
 
 ## 2. Screens and flow (designs in `docs/design/`)
 | Step | Screen | Fox state | Scene | Child sees |
@@ -32,9 +32,9 @@ One 16:9 stage, full-bleed forest. Everything for the child sits on top of it.
 | After the page | `Reading` | `listen→cheer→listen` | | praise first (one measured fact), then max 2 words turn gold (`.tricky`, stagger 120 ms) |
 | → auto-advance | | | | after ~2 s the orchestrator's next step (JSON) opens Silbenzauber for the first gold word by itself. No tap. No gold word → straight to reread |
 | Silbenzauber | `Spell` | `listen` | | word in syllables (`.syl`, `--syl-a/b`), „Anhören“ / „Selbst sagen“, live feedback per syllable, max 2 tries, then the fox reads it |
-| Reread | `Reading` | `handover`, `listen` | more lanterns per smoother sentence | reread line from phrases.json („Lies die Seite noch einmal. Dann wacht der Wald noch mehr auf.“). The orchestrator picks reread, an easier text, or done |
+| Reread | `Reading` | `handover`, `listen` | more lanterns per smoother sentence | reread line from phrases.json („Lies die Seite noch einmal. Dann wacht der Wald noch mehr auf.“). The orchestrator picks reread or freed |
 | Done | `Freed` | `freed` | all lights on → clearing blooms | „Geschafft! Der Wald ist wach.“, words in the Zauberbuch |
-| Parents | `Parents` | – | – | wcpm, accuracy, practice words, „0 Byte gesendet“, „Lernverlaufsmessung, keine Diagnose“ |
+| Adult view | `Parents` (design file) | – | – | wcpm, accuracy, practice words, „0 Byte gesendet“, „Lernverlaufsmessung, keine Diagnose“ |
 
 ## 3. Components (build these, in this order)
 | Component | States | Tokens and classes |

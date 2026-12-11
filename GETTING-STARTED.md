@@ -7,7 +7,7 @@ A child reads a page aloud to a felt fox in a sleeping forest, fully offline. Th
 
 ## Hackathon rules in one box
 Allowed in advance: boilerplate, templates, libraries, assets, research, designs. **Not allowed:** a ready-made project. **The main features are built during the five hours.**
-- Our main features (reading page, recording, the reading check, Silbenzauber, wake logic, parent view, backend, orchestrator) are written on the day, in `src/` and `server/`.
+- Our main features (reading page, recording, the reading check, Silbenzauber, wake logic, adult view, backend, orchestrator) are written on the day, in `src/` and `server/`.
 - `assets/` and `docs/` are prepared material. `prep/` and `docs/reference/` are reference only: read them, don't import or copy code from them (see `prep/README.md`).
 - `HACKATHON.md` already lists every file of the kickoff commit as prepared. Fill in "Built during the hackathon" as you go.
 
@@ -35,7 +35,7 @@ lemonade config set "whispercpp.args=-nfa -dtw large.v3.turbo"
 ## 4. Where everything is (after the 12:00 kickoff commit)
 | Path | What | How to use |
 |---|---|---|
-| `assets/ui/tokens.css` | Design tokens: colours, type, spacing, motion | Import first. Use the variables, never raw hex |
+| `assets/ui/tokens.css` | Design tokens: colors, type, spacing, motion | Import first. Use the variables, never raw hex |
 | `assets/ui/fonts/` | Atkinson Hyperlegible Next (reading), Nunito (display), bundled | `tokens.css` imports `fonts.css`. Works offline |
 | `assets/ui/sounds/` | Earcons (`tap`, `rec-start`, `rec-stop`, `syl-a/b`, `spell-done`, `glow-up`, `freed`) + ambience (`ambient-asleep`, `ambient-awake`, `wake-swell`) | `.ogg` for Chrome, `.m4a` for Safari |
 | `assets/scene/` | Forest: stills `forest-0/1/2.jpg` (posters), loops `forest-N-loop.mp4`, wake transitions `forest-wake-1/2.mp4`, `intro.mp4` | See §5 |
@@ -58,7 +58,7 @@ lemonade config set "whispercpp.args=-nfa -dtw large.v3.turbo"
 5. `*-near.webp` (nearest trunks, ferns, mushrooms), depth 2.2; it hides parts of the hedgehog, which makes the scene feel built, not stickered
 6. a blue multiply grade that fades out
 
-One number drives everything: `--w` from 0 (asleep) to 1 (awake). **Each sentence read lights one lantern, individually** (no global fade): it flickers on like a catching wick (300 ms), throws a few sparks, releases five fireflies and a warm pool of the awake art spreads around it (CSS mask, 1.8 s). Mushroom clusters glow up last. Only when every light is on does the whole clearing bloom (2.6 s) with the full firefly swarm: that is the reward for the finished page. Mist clears gradually with `--w`; the hedgehog wakes at the 3rd light, the squirrel appears at the 7th. Characters are graded from blue night to warm evening (an SVG colour matrix). Planes follow the pointer slightly and drift slowly; `prefers-reduced-motion` stops the movement. Lantern positions and all numbers are in the preview; build the component on the day.
+One number drives everything: `--w` from 0 (asleep) to 1 (awake). **Each sentence read lights one lantern, individually** (no global fade): it flickers on like a catching wick (300 ms), throws a few sparks, releases five fireflies and a warm pool of the awake art spreads around it (CSS mask, 1.8 s). Mushroom clusters glow up last. Only when every light is on does the whole clearing bloom (2.6 s) with the full firefly swarm: that is the reward for the finished page. Mist clears gradually with `--w`; the hedgehog wakes at the 3rd light, the squirrel appears at the 7th. Characters are graded from blue night to warm evening (an SVG color matrix). Planes follow the pointer slightly and drift slowly; `prefers-reduced-motion` stops the movement. Lantern positions and all numbers are in the preview; build the component on the day.
 
 **Fox states blend:** transition clips `fox-read-to-handover`, `fox-handover-to-listen`, `fox-listen-to-cheer`, `fox-cheer-to-listen`, `fox-listen-to-read` start on one loop's pose and end on the next one's. Play the transition once (about 1.8× speed), then the target loop, on two stacked `<video>`s with a 200 ms crossfade. Without a transition clip, crossfade directly.
 
@@ -79,27 +79,30 @@ One number drives everything: `--w` from 0 (asleep) to 1 (awake). **Each sentenc
 
 ## 6. Feedback rules (evidence in `docs/feedback-timing-evidence.md`)
 - **While the child reads a page:** no right/wrong marks. The fox listens and the mic ring shows volume. If the child is stuck for about 4–5 s of silence, the fox whispers the word.
-- **After the page:** praise a specific action first (especially self-corrections), then at most 2 gold words. When the recogniser is unsure, say nothing negative.
+- **After the page:** praise a specific action first (especially self-corrections), then at most 2 gold words. When the recognizer is unsure, say nothing negative.
 - **Silbenzauber (single word):** live feedback is right here. Child tries → the syllable that went wrong glows and the child tries again → after 2 tries the fox reads it syllable by syllable, then whole → the child repeats it (counts as "with help") → the word returns once later.
-- Gold is the only marking colour. No red, no scores, no „falsch“.
+- Gold is the only marking color. No red, no scores, no „falsch“.
 
 ## 6a. Speech: what to build (numbers in `docs/asr-model-comparison.md`)
 1. **Whisper-Large-v3-Turbo** via Lemonade, word timestamps, `language=de`. Prompt: `Ähm, also, der, die, das Kind liest... liest langsam vor, mit Fehlern und Wiederholungen, wie gesprochen.` **Never** pass the page text as prompt: Whisper then copies it and hides errors (18 instead of 25 of 43 found in our tests).
 2. Align the transcript to the known page text. Differences are candidates; pauses ≥ 1 s before a word come from the timestamps.
    Whisper sometimes invents a whole sentence in silence at the end (in a test reading it appended a religious slogan after the last word). Trim trailing silence before transcribing and drop transcript words after the last word that aligns to the page.
 3. **Two signals or no gold:** a word turns gold only if at least two independent checks agree: Whisper and a second transcript disagree with the text the same way, or a transcript plus the phoneme judge. One signal alone is noise. **Gold only when sure:** for articles and endings, score the word against its likely misreadings with two phoneme models (`facebook/wav2vec2-xlsr-53-espeak-cv-ft`, `pklumpp/Wav2Vec2_CommonPhone`); a word turns gold only if both pick the same misreading. Our test: 26 of 31 errors, 8 false alarms on 200 correct words; strict: 23 and 5.
-4. Self-corrections are not detected reliably (about 4 of 12). Never claim them in the demo; praise one only when the transcript clearly shows it.
+4. Self-corrections are not detected reliably (3–4 of 12, depending on the transcript). Never claim them in the demo; praise one only when the transcript clearly shows it.
 5. Demo text: rehearse a page with 2–3 typical slips (der/die swap, swallowed ending) that the pipeline catches every time.
+6. **Stretch (about 1 hour, only after the flow works end to end): pause detector from the raw signal.** Compute short-time energy (RMS over 20 ms frames, e.g. numpy on the 16 kHz mono WAV), mark frames below a threshold set from the recording's own noise floor (e.g. 10th percentile + 6 dB) as silence, and map silences ≥ 0.6 s onto the Whisper word timestamps. A long pause or a stretched first sound before a word = "the fox noticed you got stuck here": that word becomes a candidate (it still needs a second signal for gold, rule 3). Also gives words per minute and pause count for the adult view (the same figures Leseband asks children to note). Why not a full frequency analysis instead of the models: hand-made spectral rules break on children's voices (higher pitch, shifted formants), and the phoneme models already work on the sound itself without Whisper's language bias. Simple signal features help with timing (pauses, sound length), not with telling sounds apart.
 
-## 7. Timeline
+## 7. Timeline (platform schedule: hacking 12:00–17:00, presentations from 17:15)
 | Clock | Milestone |
 |---|---|
 | 12:00 | Kickoff commit (assets, docs, tools) lands; agree the API contract |
-| 13:00 | Each role has its first endpoint or screen running |
-| 14:30 | End-to-end once |
-| 15:30 | Feature freeze |
-| 16:30 | Rehearse the demo twice in airplane mode |
-| 17:00 | Submit: repo + `HACKATHON.md` + PDF + video |
+| 12:45 | Each role has its first endpoint or screen running |
+| 13:45 | End-to-end once |
+| 14:45 | Feature freeze |
+| 15:15 | Record the fallback video |
+| 15:30 | Rehearse the demo twice in airplane mode |
+| 16:15 | Repo public, under 50 MB, final code is the latest commit on `main` |
+| 16:45 | Submit: repo + `HACKATHON.md` + PDF (+ video) |
 
 ## 8. Using an AI coding assistant
 `CLAUDE.md` in this repo holds the rules (no child data, offline, tokens, phrase bank, feedback rules). Claude Code, Cursor and others read it automatically. Point your assistant at this file and `docs/motion-spec.md` before asking it for UI.

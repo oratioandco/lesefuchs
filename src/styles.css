@@ -1,0 +1,12 @@
+/* Starter template: reset and a full-window stage. Values come from assets/ui/tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: var(--font-read);
+  font-size: var(--fs-body);
+  line-height: var(--lh);
+  color: var(--ink);
+  background: var(--forest-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.stage { position: relative; width: 100%; height: 100%; overflow: hidden; }

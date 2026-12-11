@@ -2,14 +2,16 @@ node_modules/
 dist/
 .venv/
 __pycache__/
-.env*
+*.pyc
 .DS_Store
-# never commit audio or recordings
+.env*
+# No children's audio in this repo, ever. Only UI sounds are allowed.
 *.wav
-*.m4a
 *.mp3
+*.m4a
+*.aac
+*.webm.rec
 *.ogg
-*.opus
+!assets/ui/sounds/*.ogg
+!assets/ui/sounds/*.m4a
 recordings/
-# prepared UI sounds (synthesised, no voices) are allowed
-!assets/ui/sounds/**
