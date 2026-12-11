@@ -138,8 +138,13 @@ def analyse(ref_words: list[str], hyp: list[dict], wav: bytes) -> dict:
         s += 0.3 if w["conf"] < 0.6 and w["op"] != "del" else 0
         return s
 
-    # two signals or nothing: an error alone counts only for long words (articles and short words need a second signal)
-    cands = [w for w in words if score(w) >= 1.25 or (w["op"] in ("sub", "del") and len(norm(w["ref"])) >= 6)]
+    # two signals or nothing (checked against an adult's ear review of 5 readings: errors with a pause before them
+    # were all real; Whisper errors alone were mostly false alarms). Long words with a very unsure transcript also count.
+    def sure(w: dict) -> bool:
+        if w["op"] not in ("sub", "del"):
+            return False
+        return w["pause_before"] >= PAUSE_S or (w["op"] == "sub" and w["conf"] < 0.6 and len(norm(w["ref"])) >= 8)
+    cands = [w for w in words if sure(w)]
     tricky, seen = [], set()
     for w in sorted(cands, key=score, reverse=True):
         k = norm(w["ref"])
