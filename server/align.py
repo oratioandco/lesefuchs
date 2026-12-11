@@ -150,9 +150,13 @@ def analyse(ref_words: list[str], hyp: list[dict], wav: bytes) -> dict:
         k = norm(w["ref"])
         if k not in seen:
             seen.add(k); tricky.append(re.sub(r"[^\wäöüßÄÖÜ-]", "", w["ref"]))
+    # bad audio (noisy room, mic far away): Whisper invents a different text. Then never blame the child.
+    confs = [w["conf"] for w in words if w["op"] != "del"]
+    low_quality = (1 - n_err / max(1, len(ref))) < 0.6 or (bool(confs) and float(np.median(confs)) < 0.5)
     return {
         "words": words,
-        "tricky": tricky[:3],
+        "tricky": [] if low_quality else tricky[:3],
+        "quality": "low" if low_quality else "ok",
         "wpm": round(n_read / dur * 60) if dur > 1 else 0,
         "accuracy": round(1 - n_err / max(1, len(ref)), 3),
         "duration_s": round(dur, 1),
