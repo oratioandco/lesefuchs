@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Lesefuchs · Yusuf, Klasse 3b</title>
+<meta name="viewport" content="width=1600">
+<link rel="stylesheet" href="../../assets/ui/tokens.css">
+<link rel="stylesheet" href="../../assets/ui/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--forest-ink);font:15px/1.45 var(--font-read)}
+body{min-height:100vh;padding:22px 32px 20px}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;color:var(--forest-ink)}
+h1{font-size:26px;line-height:1.15}
+h2{font-size:16px;margin-bottom:10px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.top img{width:52px;height:52px;object-fit:cover;border-radius:50%;background:var(--moss-light)}
+.top .sub{color:var(--forest-muted);font-size:14px}
+.top .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);font-size:13px;font-weight:600;white-space:nowrap}
+.chip.sample{background:rgb(232 180 74 / .22);color:#6B4A0C;box-shadow:inset 0 0 0 1px rgb(232 180 74 / .7)}
+.chip.local{background:var(--forest-ink);color:var(--cream)}
+.card{background:var(--paper);border:1px solid var(--paper-line);border-radius:var(--r-md);padding:16px 18px;box-shadow:0 1px 2px rgb(31 58 44 / .06),0 6px 18px rgb(31 58 44 / .06)}
+.muted{color:var(--forest-muted)}
+.small{font-size:13px}
+.num{font-family:var(--font-display);font-weight:800;font-size:34px;line-height:1.05;color:var(--forest-ink)}
+.unit{font-size:14px;font-weight:600;color:var(--forest-ink-2)}
+.delta{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--moss-dark)}
+.syl span:nth-child(odd){color:var(--syl-a)} .syl span:nth-child(even){color:var(--syl-b)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgb(232 180 74 / .25)}
+.foot{margin-top:12px;display:flex;gap:18px;font-size:12.5px;color:var(--forest-muted)}
+.foot b{color:var(--forest-ink-2)}
+
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.col{display:flex;flex-direction:column;gap:14px}
+.col .card{padding:14px 18px}
+.pat li:last-child{margin-bottom:0}
+.kpis{display:flex;gap:28px;margin-bottom:6px;align-items:flex-end}
+.kpis .lbl{font-size:13px;color:var(--forest-ink-2);font-weight:600}
+ul{list-style:none}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.wl li{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid #F0E9DA}
+.wl .w{font-size:17px;font-weight:600;letter-spacing:.03em}
+.st{font-size:12px;font-weight:700;padding:2px 9px;border-radius:var(--r-pill);background:#F0E9DA;color:var(--forest-ink-2)}
+.st.ok{background:rgb(232 180 74 / .28);color:#6B4A0C}
+.pat li{padding:4px 0 4px 14px;border-left:3px solid var(--gold);margin-bottom:8px;font-size:14.5px}
+.pat li span{display:block;font-size:12.5px;color:var(--forest-muted)}
+.tl li{display:grid;grid-template-columns:1fr 70px 80px;gap:8px;padding:4px 0;border-bottom:1px solid #F0E9DA;font-size:14px}
+.tl li:last-child{border-bottom:0}
+.lv{font-weight:700;color:var(--moss-dark)}
+.tip{background:var(--forest-ink);color:var(--cream);border:0}
+.tip h2{color:var(--cream)}
+.tip p{font-size:15px;line-height:1.55}
+.tip .src{margin-top:8px;font-size:12px;opacity:.75}
+.hmleg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--forest-muted);margin-top:6px}
+.hmleg i{display:inline-block;width:14px;height:14px;border-radius:4px}
+</style></head><body>
+
+<header class="top">
+  <img src="../../assets/characters/fox-listen.png" alt="">
+  <div><h1>Yusuf · Klasse 3b</h1>
+  <div class="sub">Für Lehrkräfte · liest mit dem Lesefuchs seit 8. September · 61 Lesezeiten</div></div>
+  <div class="right"><span class="chip sample">Beispieldaten</span><span class="chip local">Alles bleibt auf dem Schulgerät</span></div>
+</header>
+<div class="grid">
+<div class="col">
+  <div class="card">
+    <div class="kpis">
+      <div><div class="lbl">Richtig gelesene Wörter pro Minute</div><div class="num">58</div><span class="delta">+14 seit September (44)</span></div>
+      <div><div class="lbl">Lesegenauigkeit</div><div class="num">94 <span class="unit">%</span></div><span class="delta">+5 Prozentpunkte seit September</span></div>
+    </div>
+    <div class="muted small" style="margin-bottom:4px">Wöchentliche Leseprobe mit einem neuen, ungeübten Text</div>
+    <svg viewBox="0 0 900 270" width="100%" role="img" style="display:block"><line x1="38" x2="872" y1="244.0" y2="244.0" stroke="#E4DCCB" stroke-width="1"/><text x="30" y="248.0" text-anchor="end" font-size="11" fill="#5A6B5F">40</text><line x1="38" x2="872" y1="186.5" y2="186.5" stroke="#E4DCCB" stroke-width="1"/><text x="30" y="190.5" text-anchor="end" font-size="11" fill="#5A6B5F">45</text><line x1="38" x2="872" y1="129.0" y2="129.0" stroke="#E4DCCB" stroke-width="1"/><text x="30" y="133.0" text-anchor="end" font-size="11" fill="#5A6B5F">50</text><line x1="38" x2="872" y1="71.5" y2="71.5" stroke="#E4DCCB" stroke-width="1"/><text x="30" y="75.5" text-anchor="end" font-size="11" fill="#5A6B5F">55</text><line x1="38" x2="872" y1="14.0" y2="14.0" stroke="#E4DCCB" stroke-width="1"/><text x="30" y="18.0" text-anchor="end" font-size="11" fill="#5A6B5F">60</text><text x="38.0" y="264" text-anchor="middle" font-size="11" fill="#5A6B5F">KW 37</text><text x="216.7" y="264" text-anchor="middle" font-size="11" fill="#5A6B5F">KW 40</text><text x="455.0" y="264" text-anchor="middle" font-size="11" fill="#5A6B5F">KW 44</text><text x="693.3" y="264" text-anchor="middle" font-size="11" fill="#5A6B5F">KW 48</text><text x="872.0" y="264" text-anchor="middle" font-size="11" fill="#5A6B5F">KW 50</text><polygon points="38.0,244.0 38.0,198.0 97.6,186.5 157.1,186.5 216.7,163.5 276.3,152.0 335.9,140.5 395.4,140.5 455.0,117.5 514.6,106.0 574.1,94.5 633.7,83.0 693.3,71.5 752.9,60.0 812.4,48.5 872.0,37.0 872.0,244.0" fill="rgb(79 107 47 / .08)"/><polyline points="38.0,198.0 97.6,186.5 157.1,186.5 216.7,163.5 276.3,152.0 335.9,140.5 395.4,140.5 455.0,117.5 514.6,106.0 574.1,94.5 633.7,83.0 693.3,71.5 752.9,60.0 812.4,48.5 872.0,37.0" fill="none" stroke="#1F3A2C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38.0" cy="198.0" r="5" fill="#FFFBF2" stroke="#1F3A2C" stroke-width="2"/><text x="46.0" y="188.0" text-anchor="start" font-size="13" font-weight="700" fill="#1F3A2C">44</text><circle cx="872.0" cy="37.0" r="5" fill="#E8B44A" stroke="#1F3A2C" stroke-width="2"/><text x="864.0" y="27.0" text-anchor="end" font-size="13" font-weight="700" fill="#1F3A2C">58</text></svg>
+  </div>
+  <div class="card">
+    <h2>Lesezeiten</h2>
+    <svg viewBox="0 0 490 176" width="100%" style="display:block"><text x="0" y="22" font-size="12" fill="#5A6B5F">Mo</text><text x="0" y="52" font-size="12" fill="#5A6B5F">Di</text><text x="0" y="82" font-size="12" fill="#5A6B5F">Mi</text><text x="0" y="112" font-size="12" fill="#5A6B5F">Do</text><text x="0" y="142" font-size="12" fill="#5A6B5F">Fr</text><rect x="36" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="36" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="36" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="36" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="36" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="66" y="4" width="25" height="25" rx="6" fill="#F0E9DA"/><rect x="66" y="34" width="25" height="25" rx="6" fill="#F0E9DA"/><rect x="66" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="66" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="66" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="96" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="96" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="96" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="96" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="96" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="126" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="126" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="126" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="126" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="126" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="156" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="156" y="34" width="25" height="25" rx="6" fill="#F0E9DA"/><rect x="156" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="156" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="156" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="186" y="4" width="25" height="25" rx="6" fill="#F0E9DA"/><rect x="186" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="186" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="186" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="186" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="216" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="216" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="216" y="64" width="25" height="25" rx="6" fill="none" stroke="#E4DCCB" stroke-dasharray="3 3"/><rect x="216" y="94" width="25" height="25" rx="6" fill="none" stroke="#E4DCCB" stroke-dasharray="3 3"/><rect x="216" y="124" width="25" height="25" rx="6" fill="none" stroke="#E4DCCB" stroke-dasharray="3 3"/><rect x="246" y="4" width="25" height="25" rx="6" fill="none" stroke="#E4DCCB" stroke-dasharray="3 3"/><rect x="246" y="34" width="25" height="25" rx="6" fill="none" stroke="#E4DCCB" stroke-dasharray="3 3"/><rect x="246" y="64" width="25" height="25" rx="6" fill="none" stroke="#E4DCCB" stroke-dasharray="3 3"/><rect x="246" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="246" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="276" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="276" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="276" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="276" y="94" width="25" height="25" rx="6" fill="#F0E9DA"/><rect x="276" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="306" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="306" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="306" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="306" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="306" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="336" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="336" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="336" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="336" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="336" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="366" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="366" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="366" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="366" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="366" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="396" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="396" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="396" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="396" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="396" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="426" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="426" y="34" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="426" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="426" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="426" y="124" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.6)"/><rect x="456" y="4" width="25" height="25" rx="6" fill="rgb(232 180 74 / 0.3)"/><rect x="456" y="34" width="25" height="25" rx="6" fill="#F0E9DA"/><rect x="456" y="64" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="456" y="94" width="25" height="25" rx="6" fill="rgb(232 180 74 / 1)"/><rect x="456" y="124" width="25" height="25" rx="6" fill="#F0E9DA"/><text x="36" y="170" font-size="11" fill="#5A6B5F">Sept.</text><text x="156" y="170" font-size="11" fill="#5A6B5F">Okt.</text><text x="276" y="170" font-size="11" fill="#5A6B5F">Nov.</text><text x="396" y="170" font-size="11" fill="#5A6B5F">Dez.</text></svg>
+    <div class="hmleg">weniger <i style="background:#F0E9DA"></i><i style="background:rgb(232 180 74/.3)"></i><i style="background:rgb(232 180 74/.6)"></i><i style="background:#E8B44A"></i> mehr Minuten · gestrichelt: Herbstferien</div>
+  </div>
+</div>
+<div class="col">
+  <div class="card">
+    <h2>Wörter aus dem Silbenzauber</h2>
+    <ul class="wl"><li><span class="w"><span class="syl"><span>La</span><span>ter</span><span>ne</span></span></span><span class="st ok">sitzt jetzt</span></li><li><span class="w"><span class="syl"><span>Ge</span><span>heim</span><span>nis</span></span></span><span class="st ok">sitzt jetzt</span></li><li><span class="w"><span class="syl"><span>plötz</span><span>lich</span></span></span><span class="st ok">sitzt jetzt</span></li><li><span class="w"><span class="syl"><span>zwi</span><span>schen</span></span></span><span class="st ok">sitzt jetzt</span></li><li><span class="w"><span class="syl"><span>Eich</span><span>hörn</span><span>chen</span></span></span><span class="st ">geübt</span></li><li><span class="w"><span class="syl"><span>ver</span><span>ste</span><span>cken</span></span></span><span class="st ">geübt</span></li><li><span class="w"><span class="syl"><span>ge</span><span>fähr</span><span>lich</span></span></span><span class="st ">geübt</span></li><li><span class="w"><span class="syl"><span>Schmet</span><span>ter</span><span>ling</span></span></span><span class="st ">geübt</span></li><li><span class="w"><span class="syl"><span>wäh</span><span>rend</span></span></span><span class="st ">geübt</span></li></ul>
+  </div>
+  <div class="card">
+    <h2>Was beim Lesen auffällt</h2>
+    <ul class="pat">
+      <li>Endungen wie -te und -en werden manchmal verschluckt.<span>Beispiel: „spiel·te“ wird zu „spielt“. Seit November seltener.</span></li>
+      <li>Bei der/die/das in langen Sätzen kommt er öfter ins Stocken.<span>In kurzen Sätzen liest er die Artikel sicher.</span></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Gelesene Texte</h2>
+    <ul class="tl"><li><span>Der Fuchs und die Laterne</span><span class="lv">Stufe 2</span><span class="muted">3× gelesen</span></li><li><span>Das Geheimnis im Eichenwald</span><span class="lv">Stufe 2</span><span class="muted">2× gelesen</span></li><li><span>Ein Igel im Herbstlaub</span><span class="lv">Stufe 2</span><span class="muted">2× gelesen</span></li><li><span>Der Strudel am Bach</span><span class="lv">Stufe 3</span><span class="muted">2× gelesen</span></li><li><span>Wer hat die Nüsse versteckt?</span><span class="lv">Stufe 3</span><span class="muted">1× gelesen</span></li></ul>
+  </div>
+  <div class="card tip">
+    <h2>Tipp für die nächste Woche</h2>
+    <p>„Der Strudel am Bach“ noch zweimal lesen lassen, einmal mit dem Fuchs als Vorleser und einmal allein. Wiederholtes Lesen desselben Textes macht flüssiger. Vorher „ge·fähr·lich“ und „wäh·rend“ im Silbenzauber üben.</p>
+    <div class="src">Aus den Übungswörtern und Lesezeiten der letzten Woche</div>
+  </div>
+</div>
+</div>
+<div class="foot"><span><b>Lernverlaufsmessung, keine Diagnose.</b> Ob eine Lese-Rechtschreib-Schwierigkeit vorliegt, klären Fachleute mit standardisierten Verfahren.</span><span><b>Datenschutz:</b> Verarbeitung nur auf dem Schulgerät, keine Aufnahmen gespeichert.</span></div>
+</body></html>
