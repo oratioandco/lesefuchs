@@ -1,0 +1,105 @@
+{
+ "about": "Lesefuchs phrase bank. Child lines are spoken (TTS) and shown. Code picks the event from computed facts and a variant at random (avoid repeating the last one). Placeholder: {word} = the target word as written in the text. The fox says every child line (it reads the page first, so its lines use 'ich'). Event 'freed' keeps its key name for code compatibility; it is the end moment when the forest is fully awake. Nobody is freed.",
+ "child": {
+  "fox_greeting": [
+   "Liest du mir vor?",
+   "Da bist du ja. Liest du mir vor?",
+   "Der Wald liegt in einem Zauberschlaf. Liest du mir vor, damit er aufwacht?"
+  ],
+  "session_start": [
+   "Ich lese dir die Seite zuerst vor. Dann bist du dran.",
+   "Hör gut zu, ich lese dir die Seite einmal vor. Danach bist du dran.",
+   "Zuerst lese ich dir die Seite vor. Lies ruhig mit den Augen mit."
+  ],
+  "your_turn": [
+   "Jetzt du.",
+   "Jetzt bist du dran. Lies ganz in Ruhe.",
+   "Jetzt bist du dran. Mit deiner Stimme weckst du den Wald."
+  ],
+  "tricky_word_offer": [
+   "Das Wort „{word}“ war knifflig. Wollen wir es zusammen in Silben zaubern?",
+   "Das Wort „{word}“ hat es in sich. Machen wir einen Silbenzauber daraus?",
+   "„{word}“ ist ein kniffliges Wort. Zaubern wir es in Silben?"
+  ],
+  "spell_repeat_prompt": [
+   "Ich sage dir die Silben vor. Sprich sie mir nach.",
+   "Hör gut zu und sprich mir nach.",
+   "Hör zu und sprich jede Silbe nach."
+  ],
+  "spell_done": [
+   "Richtig! „{word}“ steht jetzt in deinem Zauberbuch.",
+   "Richtig! Ein neuer Silbenzauber für dein Zauberbuch.",
+   "Geschafft! Der Silbenzauber für „{word}“ gehört jetzt dir."
+  ],
+  "reread_invite": [
+   "Lies die Seite noch einmal. Dann wacht der Wald noch mehr auf.",
+   "Lies die Seite noch einmal. Dann wird es im Wald noch heller.",
+   "Noch eine Runde, dann leuchtet der Wald noch heller."
+  ],
+  "reread_word_better": [
+   "Das Wort „{word}“ ging diesmal schon viel leichter.",
+   "Das Wort „{word}“ sitzt jetzt.",
+   "Hast du es gemerkt? Das Wort „{word}“ ging diesmal ganz leicht."
+  ],
+  "reread_faster": [
+   "Diesmal warst du deutlich schneller. Der Wald leuchtet heller.",
+   "Das ging schon viel flüssiger als vorhin.",
+   "Diesmal hast du schneller gelesen. Der Wald wird immer wacher."
+  ],
+  "all_smooth": [
+   "Alles flüssig gelesen. Geschafft!",
+   "Die ganze Seite lief flüssig. Geschafft!",
+   "Jedes Wort saß. Geschafft!"
+  ],
+  "freed": [
+   "Geschafft! Der Wald ist wach.",
+   "Du hast so lange vorgelesen, bis der ganze Wald wach war. Geschafft!",
+   "Schau, der ganze Wald leuchtet. Du hast ihn mit deiner Stimme geweckt."
+  ],
+  "no_audio_heard": [
+   "Das Mikrofon hat gerade nichts gehört. Versuch es gleich noch einmal.",
+   "Hier war es ganz still. Fang einfach noch einmal an.",
+   "Ich konnte dich nicht hören. Rück ruhig ein bisschen näher ans Mikrofon."
+  ],
+  "self_correction_praise": [
+   "Bei „{word}“ hast du dich selbst verbessert. Gut aufgepasst.",
+   "Du hast bei „{word}“ noch einmal genau hingeschaut. Jetzt passt es.",
+   "Du hast „{word}“ selbst korrigiert. Genau so geht das."
+  ]
+ },
+ "parent": {
+  "about": "Adult German, addressed with Sie, matching pitch/design/project/Parents.dc.html. Numbers come from code only. {wpm}, {accuracy}, {delta}, {week}, {word1}, {word2} are filled by code. Note: wpm_note and tip_source deviate slightly from the screen design after the editor review; update the design. Use 'Wort' instead of 'Wörter' when {delta} is 1.",
+  "title": "Für Eltern und Lehrkräfte",
+  "sample_badge": "Beispieldaten · Woche {week}",
+  "wpm_label": "Richtig gelesene Wörter pro Minute",
+  "wpm_value": "{wpm}",
+  "wpm_note": "Wöchentliche Leseprobe mit einem ungeübten Text",
+  "wpm_delta_up": "+{delta} seit Woche {week}",
+  "wpm_delta_down": "−{delta} seit Woche {week}",
+  "wpm_delta_flat": "etwa gleich seit Woche {week}",
+  "accuracy_label": "Lesegenauigkeit",
+  "accuracy_value": "{accuracy} %",
+  "accuracy_note": "Anteil richtig gelesener Wörter",
+  "accuracy_delta_up": "+{delta} Prozentpunkte seit Woche {week}",
+  "accuracy_delta_down": "−{delta} Prozentpunkte seit Woche {week}",
+  "accuracy_delta_flat": "etwa gleich seit Woche {week}",
+  "chart_title": "Verlauf: richtig gelesene Wörter pro Minute",
+  "chart_week": "Woche {week}",
+  "trend_up": "Seit Woche {week} sind es pro Minute {delta} richtig gelesene Wörter mehr.",
+  "trend_flat": "Seit Woche {week} ist die Zahl der richtig gelesenen Wörter pro Minute etwa gleich geblieben.",
+  "trend_down": "Seit Woche {week} sind es pro Minute {delta} richtig gelesene Wörter weniger. Aussagekräftig ist erst der Verlauf über mehrere Wochen.",
+  "practice_title": "Übungswörter dieser Woche",
+  "practice_empty": "In dieser Woche sind keine neuen Übungswörter dazugekommen.",
+  "tip_title": "Tipp für diese Woche",
+  "tip_source": "Vom lokalen KI-Modell aus den Übungswörtern dieser Woche formuliert",
+  "tip_source_fallback": "Standardtipp mit den Übungswörtern dieser Woche",
+  "tip_fallback": "Sprechen Sie „{word1}“ und „{word2}“ beim Abendessen Silbe für Silbe vor und klatschen Sie die Silben dazu. Ihr Kind spricht nach. Zwei Minuten reichen.",
+  "privacy_title": "0 Byte gesendet",
+  "privacy_note": "Aufnahmen, Wörter und Fortschritt bleiben auf diesem Gerät.",
+  "disclaimer": "Lernverlaufsmessung, keine Diagnose. Ob eine LRS vorliegt, klären Fachleute mit standardisierten Tests."
+ },
+ "speakers": {
+  "default": "fox",
+  "self_correction_praise": "fox"
+ }
+}

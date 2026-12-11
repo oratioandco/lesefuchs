@@ -1,0 +1,137 @@
+{
+ "about": "Words where pyphen de_DE (left=1, right=2, pyphen 0.19.0) differs from school-style syllables. Computed automatically against texts.json plus a probe list of common Grade-4 words. Format like Waldläufer's word lists: 'A-mei-se'.",
+ "lookup": "Look up the word in lowercase; keep the original first-letter case when applying 'school'.",
+ "merge_rule": "pyphen with left=1 can split off a lone consonant (S-ter-ne, P-fer-de, d-rin-nen). Rule for code: a fragment without a vowel is joined to the next fragment (or to the previous one if it is last). Entries with fixed_by_merge_rule=true are covered by that rule; the rest need this list.",
+ "exceptions": {
+  "über": "ü-ber",
+  "sterne": "Ster-ne",
+  "drinnen": "drin-nen",
+  "einen": "ei-nen",
+  "überwintern": "Ü-ber-win-tern",
+  "ameise": "A-mei-se",
+  "pferde": "Pfer-de",
+  "pfote": "Pfo-te",
+  "pfütze": "Pfüt-ze",
+  "flügel": "Flü-gel",
+  "stern": "Stern",
+  "übrig": "üb-rig",
+  "übung": "Ü-bung",
+  "apotheke": "A-po-the-ke",
+  "ozean": "O-ze-an",
+  "frösche": "Frö-sche"
+ },
+ "details": [
+  {
+   "word": "über",
+   "school": "ü-ber",
+   "pyphen": "über",
+   "fixed_by_merge_rule": false,
+   "from": "text"
+  },
+  {
+   "word": "Sterne",
+   "school": "Ster-ne",
+   "pyphen": "S-ter-ne",
+   "fixed_by_merge_rule": true,
+   "from": "text"
+  },
+  {
+   "word": "drinnen",
+   "school": "drin-nen",
+   "pyphen": "d-rin-nen",
+   "fixed_by_merge_rule": true,
+   "from": "text"
+  },
+  {
+   "word": "einen",
+   "school": "ei-nen",
+   "pyphen": "einen",
+   "fixed_by_merge_rule": false,
+   "from": "text"
+  },
+  {
+   "word": "Überwintern",
+   "school": "Ü-ber-win-tern",
+   "pyphen": "Über-win-tern",
+   "fixed_by_merge_rule": false,
+   "from": "text"
+  },
+  {
+   "word": "Ameise",
+   "school": "A-mei-se",
+   "pyphen": "Amei-se",
+   "fixed_by_merge_rule": false,
+   "from": "common"
+  },
+  {
+   "word": "Pferde",
+   "school": "Pfer-de",
+   "pyphen": "P-fer-de",
+   "fixed_by_merge_rule": true,
+   "from": "common"
+  },
+  {
+   "word": "Pfote",
+   "school": "Pfo-te",
+   "pyphen": "P-fo-te",
+   "fixed_by_merge_rule": true,
+   "from": "common"
+  },
+  {
+   "word": "Pfütze",
+   "school": "Pfüt-ze",
+   "pyphen": "P-füt-ze",
+   "fixed_by_merge_rule": true,
+   "from": "common"
+  },
+  {
+   "word": "Flügel",
+   "school": "Flü-gel",
+   "pyphen": "F-lü-gel",
+   "fixed_by_merge_rule": true,
+   "from": "common"
+  },
+  {
+   "word": "Stern",
+   "school": "Stern",
+   "pyphen": "S-tern",
+   "fixed_by_merge_rule": true,
+   "from": "common"
+  },
+  {
+   "word": "übrig",
+   "school": "üb-rig",
+   "pyphen": "ü-b-rig",
+   "fixed_by_merge_rule": true,
+   "from": "common"
+  },
+  {
+   "word": "Übung",
+   "school": "Ü-bung",
+   "pyphen": "Übung",
+   "fixed_by_merge_rule": false,
+   "from": "common"
+  },
+  {
+   "word": "Apotheke",
+   "school": "A-po-the-ke",
+   "pyphen": "Apo-the-ke",
+   "fixed_by_merge_rule": false,
+   "from": "common"
+  },
+  {
+   "word": "Ozean",
+   "school": "O-ze-an",
+   "pyphen": "Oze-an",
+   "fixed_by_merge_rule": false,
+   "from": "common"
+  },
+  {
+   "word": "Frösche",
+   "school": "Frö-sche",
+   "pyphen": "Frösche",
+   "fixed_by_merge_rule": false,
+   "from": "common"
+  }
+ ]
+}

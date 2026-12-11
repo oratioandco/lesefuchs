@@ -1,0 +1,4921 @@
+{
+ "source": [
+  "assets/reading-texts/texte-klasse-4-5.md",
+  "assets/reading-texts/texte-stufen-1-4.md"
+ ],
+ "licence": "Written for this project, free to use",
+ "texts": [
+  {
+   "id": "uhu-im-nebel",
+   "title": "Der Uhu im Nebel",
+   "level": 4,
+   "grade": "4-5",
+   "word_count": 74,
+   "plain": "Am Waldrand wohnte ein alter Uhu. Jeden Abend flog er über die Wiese und zählte die Sterne. Eines Morgens flog er nach Hause. Da hing dichter Nebel zwischen den Bäumen. Der Uhu fand seinen Baum nicht mehr. Da hörte er eine leise Stimme. Ein Igel rief: „Folge meinem Licht!“ Der Igel trug eine winzige Laterne auf dem Rücken. Gemeinsam fanden sie den Weg nach Hause. Seitdem wartet der Uhu jeden Abend auf seinen Freund.",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Am",
+       "syl": [
+        "Am"
+       ]
+      },
+      {
+       "w": "Waldrand",
+       "syl": [
+        "Wald",
+        "rand"
+       ]
+      },
+      {
+       "w": "wohnte",
+       "syl": [
+        "wohn",
+        "te"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "alter",
+       "syl": [
+        "al",
+        "ter"
+       ]
+      },
+      {
+       "w": "Uhu",
+       "syl": [
+        "U",
+        "hu"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Jeden",
+       "syl": [
+        "Je",
+        "den"
+       ]
+      },
+      {
+       "w": "Abend",
+       "syl": [
+        "A",
+        "bend"
+       ]
+      },
+      {
+       "w": "flog",
+       "syl": [
+        "flog"
+       ]
+      },
+      {
+       "w": "er",
+       "syl": [
+        "er"
+       ]
+      },
+      {
+       "w": "über",
+       "syl": [
+        "ü",
+        "ber"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Wiese",
+       "syl": [
+        "Wie",
+        "se"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "zählte",
+       "syl": [
+        "zähl",
+        "te"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Sterne",
+       "syl": [
+        "Ster",
+        "ne"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Eines",
+       "syl": [
+        "Ei",
+        "nes"
+       ]
+      },
+      {
+       "w": "Morgens",
+       "syl": [
+        "Mor",
+        "gens"
+       ]
+      },
+      {
+       "w": "flog",
+       "syl": [
+        "flog"
+       ]
+      },
+      {
+       "w": "er",
+       "syl": [
+        "er"
+       ]
+      },
+      {
+       "w": "nach",
+       "syl": [
+        "nach"
+       ]
+      },
+      {
+       "w": "Hause",
+       "syl": [
+        "Hau",
+        "se"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "hing",
+       "syl": [
+        "hing"
+       ]
+      },
+      {
+       "w": "dichter",
+       "syl": [
+        "dich",
+        "ter"
+       ]
+      },
+      {
+       "w": "Nebel",
+       "syl": [
+        "Ne",
+        "bel"
+       ]
+      },
+      {
+       "w": "zwischen",
+       "syl": [
+        "zwi",
+        "schen"
+       ]
+      },
+      {
+       "w": "den",
+       "syl": [
+        "den"
+       ]
+      },
+      {
+       "w": "Bäumen",
+       "syl": [
+        "Bäu",
+        "men"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Uhu",
+       "syl": [
+        "U",
+        "hu"
+       ]
+      },
+      {
+       "w": "fand",
+       "syl": [
+        "fand"
+       ]
+      },
+      {
+       "w": "seinen",
+       "syl": [
+        "sei",
+        "nen"
+       ]
+      },
+      {
+       "w": "Baum",
+       "syl": [
+        "Baum"
+       ]
+      },
+      {
+       "w": "nicht",
+       "syl": [
+        "nicht"
+       ]
+      },
+      {
+       "w": "mehr",
+       "syl": [
+        "mehr"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "hörte",
+       "syl": [
+        "hör",
+        "te"
+       ]
+      },
+      {
+       "w": "er",
+       "syl": [
+        "er"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "leise",
+       "syl": [
+        "lei",
+        "se"
+       ]
+      },
+      {
+       "w": "Stimme",
+       "syl": [
+        "Stim",
+        "me"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Ein",
+       "syl": [
+        "Ein"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ]
+      },
+      {
+       "w": "rief",
+       "syl": [
+        "rief"
+       ],
+       "p": ":"
+      },
+      {
+       "w": "Folge",
+       "syl": [
+        "Fol",
+        "ge"
+       ],
+       "pre": "„"
+      },
+      {
+       "w": "meinem",
+       "syl": [
+        "mei",
+        "nem"
+       ]
+      },
+      {
+       "w": "Licht",
+       "syl": [
+        "Licht"
+       ],
+       "p": "!“"
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ]
+      },
+      {
+       "w": "trug",
+       "syl": [
+        "trug"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "winzige",
+       "syl": [
+        "win",
+        "zi",
+        "ge"
+       ]
+      },
+      {
+       "w": "Laterne",
+       "syl": [
+        "La",
+        "ter",
+        "ne"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ]
+      },
+      {
+       "w": "dem",
+       "syl": [
+        "dem"
+       ]
+      },
+      {
+       "w": "Rücken",
+       "syl": [
+        "Rü",
+        "cken"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Gemeinsam",
+       "syl": [
+        "Ge",
+        "mein",
+        "sam"
+       ]
+      },
+      {
+       "w": "fanden",
+       "syl": [
+        "fan",
+        "den"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "den",
+       "syl": [
+        "den"
+       ]
+      },
+      {
+       "w": "Weg",
+       "syl": [
+        "Weg"
+       ]
+      },
+      {
+       "w": "nach",
+       "syl": [
+        "nach"
+       ]
+      },
+      {
+       "w": "Hause",
+       "syl": [
+        "Hau",
+        "se"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Seitdem",
+       "syl": [
+        "Seit",
+        "dem"
+       ]
+      },
+      {
+       "w": "wartet",
+       "syl": [
+        "war",
+        "tet"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Uhu",
+       "syl": [
+        "U",
+        "hu"
+       ]
+      },
+      {
+       "w": "jeden",
+       "syl": [
+        "je",
+        "den"
+       ]
+      },
+      {
+       "w": "Abend",
+       "syl": [
+        "A",
+        "bend"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ]
+      },
+      {
+       "w": "seinen",
+       "syl": [
+        "sei",
+        "nen"
+       ]
+      },
+      {
+       "w": "Freund",
+       "syl": [
+        "Freund"
+       ],
+       "p": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geheimnis-im-keller",
+   "title": "Das Geheimnis im Keller",
+   "level": 4,
+   "grade": "4-5",
+   "word_count": 77,
+   "plain": "Lena wollte ihr Fahrrad aus dem Keller holen. Aber die Tür ließ sich kaum öffnen. Von drinnen kam ein Kratzen. Lena bekam Herzklopfen. Vorsichtig öffnete sie die Tür einen Spalt. Zwischen den Kartons saß eine kleine Katze und schaute sie an. Sie hatte sich wohl verlaufen. Lena holte eine Schüssel Wasser. Am nächsten Tag hängte sie Zettel in der ganzen Straße auf. Am Abend klingelte ein Junge und strahlte über das ganze Gesicht. Es war seine Katze.",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Lena",
+       "syl": [
+        "Le",
+        "na"
+       ]
+      },
+      {
+       "w": "wollte",
+       "syl": [
+        "woll",
+        "te"
+       ]
+      },
+      {
+       "w": "ihr",
+       "syl": [
+        "ihr"
+       ]
+      },
+      {
+       "w": "Fahrrad",
+       "syl": [
+        "Fahr",
+        "rad"
+       ]
+      },
+      {
+       "w": "aus",
+       "syl": [
+        "aus"
+       ]
+      },
+      {
+       "w": "dem",
+       "syl": [
+        "dem"
+       ]
+      },
+      {
+       "w": "Keller",
+       "syl": [
+        "Kel",
+        "ler"
+       ]
+      },
+      {
+       "w": "holen",
+       "syl": [
+        "ho",
+        "len"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Aber",
+       "syl": [
+        "A",
+        "ber"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Tür",
+       "syl": [
+        "Tür"
+       ]
+      },
+      {
+       "w": "ließ",
+       "syl": [
+        "ließ"
+       ]
+      },
+      {
+       "w": "sich",
+       "syl": [
+        "sich"
+       ]
+      },
+      {
+       "w": "kaum",
+       "syl": [
+        "kaum"
+       ]
+      },
+      {
+       "w": "öffnen",
+       "syl": [
+        "öff",
+        "nen"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Von",
+       "syl": [
+        "Von"
+       ]
+      },
+      {
+       "w": "drinnen",
+       "syl": [
+        "drin",
+        "nen"
+       ]
+      },
+      {
+       "w": "kam",
+       "syl": [
+        "kam"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "Kratzen",
+       "syl": [
+        "Krat",
+        "zen"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Lena",
+       "syl": [
+        "Le",
+        "na"
+       ]
+      },
+      {
+       "w": "bekam",
+       "syl": [
+        "be",
+        "kam"
+       ]
+      },
+      {
+       "w": "Herzklopfen",
+       "syl": [
+        "Herz",
+        "klop",
+        "fen"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Vorsichtig",
+       "syl": [
+        "Vor",
+        "sich",
+        "tig"
+       ]
+      },
+      {
+       "w": "öffnete",
+       "syl": [
+        "öff",
+        "ne",
+        "te"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Tür",
+       "syl": [
+        "Tür"
+       ]
+      },
+      {
+       "w": "einen",
+       "syl": [
+        "ei",
+        "nen"
+       ]
+      },
+      {
+       "w": "Spalt",
+       "syl": [
+        "Spalt"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Zwischen",
+       "syl": [
+        "Zwi",
+        "schen"
+       ]
+      },
+      {
+       "w": "den",
+       "syl": [
+        "den"
+       ]
+      },
+      {
+       "w": "Kartons",
+       "syl": [
+        "Kar",
+        "tons"
+       ]
+      },
+      {
+       "w": "saß",
+       "syl": [
+        "saß"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "kleine",
+       "syl": [
+        "klei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Katze",
+       "syl": [
+        "Kat",
+        "ze"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "schaute",
+       "syl": [
+        "schau",
+        "te"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "an",
+       "syl": [
+        "an"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Sie",
+       "syl": [
+        "Sie"
+       ]
+      },
+      {
+       "w": "hatte",
+       "syl": [
+        "hat",
+        "te"
+       ]
+      },
+      {
+       "w": "sich",
+       "syl": [
+        "sich"
+       ]
+      },
+      {
+       "w": "wohl",
+       "syl": [
+        "wohl"
+       ]
+      },
+      {
+       "w": "verlaufen",
+       "syl": [
+        "ver",
+        "lau",
+        "fen"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Lena",
+       "syl": [
+        "Le",
+        "na"
+       ]
+      },
+      {
+       "w": "holte",
+       "syl": [
+        "hol",
+        "te"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Schüssel",
+       "syl": [
+        "Schüs",
+        "sel"
+       ]
+      },
+      {
+       "w": "Wasser",
+       "syl": [
+        "Was",
+        "ser"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Am",
+       "syl": [
+        "Am"
+       ]
+      },
+      {
+       "w": "nächsten",
+       "syl": [
+        "nächs",
+        "ten"
+       ]
+      },
+      {
+       "w": "Tag",
+       "syl": [
+        "Tag"
+       ]
+      },
+      {
+       "w": "hängte",
+       "syl": [
+        "häng",
+        "te"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "Zettel",
+       "syl": [
+        "Zet",
+        "tel"
+       ]
+      },
+      {
+       "w": "in",
+       "syl": [
+        "in"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "ganzen",
+       "syl": [
+        "gan",
+        "zen"
+       ]
+      },
+      {
+       "w": "Straße",
+       "syl": [
+        "Stra",
+        "ße"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Am",
+       "syl": [
+        "Am"
+       ]
+      },
+      {
+       "w": "Abend",
+       "syl": [
+        "A",
+        "bend"
+       ]
+      },
+      {
+       "w": "klingelte",
+       "syl": [
+        "klin",
+        "gel",
+        "te"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "Junge",
+       "syl": [
+        "Jun",
+        "ge"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "strahlte",
+       "syl": [
+        "strahl",
+        "te"
+       ]
+      },
+      {
+       "w": "über",
+       "syl": [
+        "ü",
+        "ber"
+       ]
+      },
+      {
+       "w": "das",
+       "syl": [
+        "das"
+       ]
+      },
+      {
+       "w": "ganze",
+       "syl": [
+        "gan",
+        "ze"
+       ]
+      },
+      {
+       "w": "Gesicht",
+       "syl": [
+        "Ge",
+        "sicht"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Es",
+       "syl": [
+        "Es"
+       ]
+      },
+      {
+       "w": "war",
+       "syl": [
+        "war"
+       ]
+      },
+      {
+       "w": "seine",
+       "syl": [
+        "sei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Katze",
+       "syl": [
+        "Kat",
+        "ze"
+       ],
+       "p": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "igel-im-winter",
+   "title": "Wie Igel den Winter verbringen",
+   "level": 4,
+   "grade": "4-5",
+   "word_count": 67,
+   "plain": "Im Herbst fressen Igel besonders viel. Sie brauchen ein dickes Fettpolster für den Winter. Wenn es kalt wird, suchen sie sich einen geschützten Platz unter Laub oder Ästen. Dort rollen sie sich zusammen und halten mehrere Monate Winterschlaf. Ihr Herz schlägt dann ganz langsam, und sie atmen nur selten. Im Frühling wachen sie hungrig auf. Wer einen Laubhaufen im Garten liegen lässt, hilft den Igeln beim Überwintern.",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Im",
+       "syl": [
+        "Im"
+       ]
+      },
+      {
+       "w": "Herbst",
+       "syl": [
+        "Herbst"
+       ]
+      },
+      {
+       "w": "fressen",
+       "syl": [
+        "fres",
+        "sen"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ]
+      },
+      {
+       "w": "besonders",
+       "syl": [
+        "be",
+        "son",
+        "ders"
+       ]
+      },
+      {
+       "w": "viel",
+       "syl": [
+        "viel"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Sie",
+       "syl": [
+        "Sie"
+       ]
+      },
+      {
+       "w": "brauchen",
+       "syl": [
+        "brau",
+        "chen"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "dickes",
+       "syl": [
+        "di",
+        "ckes"
+       ]
+      },
+      {
+       "w": "Fettpolster",
+       "syl": [
+        "Fett",
+        "pols",
+        "ter"
+       ]
+      },
+      {
+       "w": "für",
+       "syl": [
+        "für"
+       ]
+      },
+      {
+       "w": "den",
+       "syl": [
+        "den"
+       ]
+      },
+      {
+       "w": "Winter",
+       "syl": [
+        "Win",
+        "ter"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Wenn",
+       "syl": [
+        "Wenn"
+       ]
+      },
+      {
+       "w": "es",
+       "syl": [
+        "es"
+       ]
+      },
+      {
+       "w": "kalt",
+       "syl": [
+        "kalt"
+       ]
+      },
+      {
+       "w": "wird",
+       "syl": [
+        "wird"
+       ],
+       "p": ","
+      },
+      {
+       "w": "suchen",
+       "syl": [
+        "su",
+        "chen"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "sich",
+       "syl": [
+        "sich"
+       ]
+      },
+      {
+       "w": "einen",
+       "syl": [
+        "ei",
+        "nen"
+       ]
+      },
+      {
+       "w": "geschützten",
+       "syl": [
+        "ge",
+        "schütz",
+        "ten"
+       ]
+      },
+      {
+       "w": "Platz",
+       "syl": [
+        "Platz"
+       ]
+      },
+      {
+       "w": "unter",
+       "syl": [
+        "un",
+        "ter"
+       ]
+      },
+      {
+       "w": "Laub",
+       "syl": [
+        "Laub"
+       ]
+      },
+      {
+       "w": "oder",
+       "syl": [
+        "o",
+        "der"
+       ]
+      },
+      {
+       "w": "Ästen",
+       "syl": [
+        "Äs",
+        "ten"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Dort",
+       "syl": [
+        "Dort"
+       ]
+      },
+      {
+       "w": "rollen",
+       "syl": [
+        "rol",
+        "len"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "sich",
+       "syl": [
+        "sich"
+       ]
+      },
+      {
+       "w": "zusammen",
+       "syl": [
+        "zu",
+        "sam",
+        "men"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "halten",
+       "syl": [
+        "hal",
+        "ten"
+       ]
+      },
+      {
+       "w": "mehrere",
+       "syl": [
+        "meh",
+        "re",
+        "re"
+       ]
+      },
+      {
+       "w": "Monate",
+       "syl": [
+        "Mo",
+        "na",
+        "te"
+       ]
+      },
+      {
+       "w": "Winterschlaf",
+       "syl": [
+        "Win",
+        "ter",
+        "schlaf"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Ihr",
+       "syl": [
+        "Ihr"
+       ]
+      },
+      {
+       "w": "Herz",
+       "syl": [
+        "Herz"
+       ]
+      },
+      {
+       "w": "schlägt",
+       "syl": [
+        "schlägt"
+       ]
+      },
+      {
+       "w": "dann",
+       "syl": [
+        "dann"
+       ]
+      },
+      {
+       "w": "ganz",
+       "syl": [
+        "ganz"
+       ]
+      },
+      {
+       "w": "langsam",
+       "syl": [
+        "lang",
+        "sam"
+       ],
+       "p": ","
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "atmen",
+       "syl": [
+        "at",
+        "men"
+       ]
+      },
+      {
+       "w": "nur",
+       "syl": [
+        "nur"
+       ]
+      },
+      {
+       "w": "selten",
+       "syl": [
+        "sel",
+        "ten"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Im",
+       "syl": [
+        "Im"
+       ]
+      },
+      {
+       "w": "Frühling",
+       "syl": [
+        "Früh",
+        "ling"
+       ]
+      },
+      {
+       "w": "wachen",
+       "syl": [
+        "wa",
+        "chen"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "hungrig",
+       "syl": [
+        "hung",
+        "rig"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Wer",
+       "syl": [
+        "Wer"
+       ]
+      },
+      {
+       "w": "einen",
+       "syl": [
+        "ei",
+        "nen"
+       ]
+      },
+      {
+       "w": "Laubhaufen",
+       "syl": [
+        "Laub",
+        "hau",
+        "fen"
+       ]
+      },
+      {
+       "w": "im",
+       "syl": [
+        "im"
+       ]
+      },
+      {
+       "w": "Garten",
+       "syl": [
+        "Gar",
+        "ten"
+       ]
+      },
+      {
+       "w": "liegen",
+       "syl": [
+        "lie",
+        "gen"
+       ]
+      },
+      {
+       "w": "lässt",
+       "syl": [
+        "lässt"
+       ],
+       "p": ","
+      },
+      {
+       "w": "hilft",
+       "syl": [
+        "hilft"
+       ]
+      },
+      {
+       "w": "den",
+       "syl": [
+        "den"
+       ]
+      },
+      {
+       "w": "Igeln",
+       "syl": [
+        "I",
+        "geln"
+       ]
+      },
+      {
+       "w": "beim",
+       "syl": [
+        "beim"
+       ]
+      },
+      {
+       "w": "Überwintern",
+       "syl": [
+        "Ü",
+        "ber",
+        "win",
+        "tern"
+       ],
+       "p": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "igel-im-hut",
+   "title": "Wo ist der Igel?",
+   "level": 1,
+   "grade": "1",
+   "word_count": 34,
+   "plain": "Da ist der Fuchs. Der Fuchs hat eine Lampe. Wo ist der Igel? Ist er im Tal? Da ist ein Hut. Der Hut ist rot. Im Hut ist der Igel. Da ist er ja!",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Fuchs",
+       "syl": [
+        "Fuchs"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Fuchs",
+       "syl": [
+        "Fuchs"
+       ]
+      },
+      {
+       "w": "hat",
+       "syl": [
+        "hat"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Lampe",
+       "syl": [
+        "Lam",
+        "pe"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Wo",
+       "syl": [
+        "Wo"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ],
+       "p": "?"
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Ist",
+       "syl": [
+        "Ist"
+       ]
+      },
+      {
+       "w": "er",
+       "syl": [
+        "er"
+       ]
+      },
+      {
+       "w": "im",
+       "syl": [
+        "im"
+       ]
+      },
+      {
+       "w": "Tal",
+       "syl": [
+        "Tal"
+       ],
+       "p": "?"
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "Hut",
+       "syl": [
+        "Hut"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Hut",
+       "syl": [
+        "Hut"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "rot",
+       "syl": [
+        "rot"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Im",
+       "syl": [
+        "Im"
+       ]
+      },
+      {
+       "w": "Hut",
+       "syl": [
+        "Hut"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "er",
+       "syl": [
+        "er"
+       ]
+      },
+      {
+       "w": "ja",
+       "syl": [
+        "ja"
+       ],
+       "p": "!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "die-rote-rose",
+   "title": "Die Rose",
+   "level": 1,
+   "grade": "1",
+   "word_count": 30,
+   "plain": "Im Wald ist Ruhe. Da ist eine Rose. Die Rose ist müde. Der Fuchs hat eine Lampe. Die Lampe ist an. Nun ist die Rose wach. Sie ist so rot!",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Im",
+       "syl": [
+        "Im"
+       ]
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "Ruhe",
+       "syl": [
+        "Ru",
+        "he"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Rose",
+       "syl": [
+        "Ro",
+        "se"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Die",
+       "syl": [
+        "Die"
+       ]
+      },
+      {
+       "w": "Rose",
+       "syl": [
+        "Ro",
+        "se"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "müde",
+       "syl": [
+        "mü",
+        "de"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Fuchs",
+       "syl": [
+        "Fuchs"
+       ]
+      },
+      {
+       "w": "hat",
+       "syl": [
+        "hat"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Lampe",
+       "syl": [
+        "Lam",
+        "pe"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Die",
+       "syl": [
+        "Die"
+       ]
+      },
+      {
+       "w": "Lampe",
+       "syl": [
+        "Lam",
+        "pe"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "an",
+       "syl": [
+        "an"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Nun",
+       "syl": [
+        "Nun"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Rose",
+       "syl": [
+        "Ro",
+        "se"
+       ]
+      },
+      {
+       "w": "wach",
+       "syl": [
+        "wach"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Sie",
+       "syl": [
+        "Sie"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "so",
+       "syl": [
+        "so"
+       ]
+      },
+      {
+       "w": "rot",
+       "syl": [
+        "rot"
+       ],
+       "p": "!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "der-fuchs-liest",
+   "title": "Der Fuchs liest",
+   "level": 2,
+   "grade": "1-2",
+   "word_count": 37,
+   "plain": "Der Wald schläft. Auch der Igel schläft. Der Fuchs holt sein Buch heraus. Er liest laut. Auf einmal ist ein Pilz blau. Und eine Blume ist rosa. Nun ist der Igel wach. Er ruft: „Lies, Fuchs, lies!“",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ]
+      },
+      {
+       "w": "schläft",
+       "syl": [
+        "schläft"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Auch",
+       "syl": [
+        "Auch"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ]
+      },
+      {
+       "w": "schläft",
+       "syl": [
+        "schläft"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Fuchs",
+       "syl": [
+        "Fuchs"
+       ]
+      },
+      {
+       "w": "holt",
+       "syl": [
+        "holt"
+       ]
+      },
+      {
+       "w": "sein",
+       "syl": [
+        "sein"
+       ]
+      },
+      {
+       "w": "Buch",
+       "syl": [
+        "Buch"
+       ]
+      },
+      {
+       "w": "heraus",
+       "syl": [
+        "her",
+        "aus"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Er",
+       "syl": [
+        "Er"
+       ]
+      },
+      {
+       "w": "liest",
+       "syl": [
+        "liest"
+       ]
+      },
+      {
+       "w": "laut",
+       "syl": [
+        "laut"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Auf",
+       "syl": [
+        "Auf"
+       ]
+      },
+      {
+       "w": "einmal",
+       "syl": [
+        "ein",
+        "mal"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "Pilz",
+       "syl": [
+        "Pilz"
+       ]
+      },
+      {
+       "w": "blau",
+       "syl": [
+        "blau"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Und",
+       "syl": [
+        "Und"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Blume",
+       "syl": [
+        "Blu",
+        "me"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "rosa",
+       "syl": [
+        "ro",
+        "sa"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Nun",
+       "syl": [
+        "Nun"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ]
+      },
+      {
+       "w": "wach",
+       "syl": [
+        "wach"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Er",
+       "syl": [
+        "Er"
+       ]
+      },
+      {
+       "w": "ruft",
+       "syl": [
+        "ruft"
+       ],
+       "p": ":"
+      },
+      {
+       "w": "Lies",
+       "syl": [
+        "Lies"
+       ],
+       "p": ",",
+       "pre": "„"
+      },
+      {
+       "w": "Fuchs",
+       "syl": [
+        "Fuchs"
+       ],
+       "p": ","
+      },
+      {
+       "w": "lies",
+       "syl": [
+        "lies"
+       ],
+       "p": "!“"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drei-pilze",
+   "title": "Drei Pilze",
+   "level": 2,
+   "grade": "1-2",
+   "word_count": 38,
+   "plain": "Der Igel friert. Im Wald ist es kalt. Da eilt der Fuchs herbei. Er hat drei Pilze. Ein Pilz wärmt seine Nase. Ein Pilz wärmt seine Pfote. Und ein Pilz ist eine Lampe. Nun ist dem Igel warm.",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ]
+      },
+      {
+       "w": "friert",
+       "syl": [
+        "friert"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Im",
+       "syl": [
+        "Im"
+       ]
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "es",
+       "syl": [
+        "es"
+       ]
+      },
+      {
+       "w": "kalt",
+       "syl": [
+        "kalt"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "eilt",
+       "syl": [
+        "eilt"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Fuchs",
+       "syl": [
+        "Fuchs"
+       ]
+      },
+      {
+       "w": "herbei",
+       "syl": [
+        "her",
+        "bei"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Er",
+       "syl": [
+        "Er"
+       ]
+      },
+      {
+       "w": "hat",
+       "syl": [
+        "hat"
+       ]
+      },
+      {
+       "w": "drei",
+       "syl": [
+        "drei"
+       ]
+      },
+      {
+       "w": "Pilze",
+       "syl": [
+        "Pil",
+        "ze"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Ein",
+       "syl": [
+        "Ein"
+       ]
+      },
+      {
+       "w": "Pilz",
+       "syl": [
+        "Pilz"
+       ]
+      },
+      {
+       "w": "wärmt",
+       "syl": [
+        "wärmt"
+       ]
+      },
+      {
+       "w": "seine",
+       "syl": [
+        "sei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Nase",
+       "syl": [
+        "Na",
+        "se"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Ein",
+       "syl": [
+        "Ein"
+       ]
+      },
+      {
+       "w": "Pilz",
+       "syl": [
+        "Pilz"
+       ]
+      },
+      {
+       "w": "wärmt",
+       "syl": [
+        "wärmt"
+       ]
+      },
+      {
+       "w": "seine",
+       "syl": [
+        "sei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Pfote",
+       "syl": [
+        "Pfo",
+        "te"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Und",
+       "syl": [
+        "Und"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "Pilz",
+       "syl": [
+        "Pilz"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Lampe",
+       "syl": [
+        "Lam",
+        "pe"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Nun",
+       "syl": [
+        "Nun"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "dem",
+       "syl": [
+        "dem"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ]
+      },
+      {
+       "w": "warm",
+       "syl": [
+        "warm"
+       ],
+       "p": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nuss-im-dunkeln",
+   "title": "Die Nuss im Dunkeln",
+   "level": 3,
+   "grade": "2-3",
+   "word_count": 60,
+   "plain": "Es war schon dunkel im Wald. Das Eichhörnchen suchte seine Nuss. Am Morgen hatte es die Nuss vergraben. Aber wo nur? Da kam der Lesefuchs mit seiner Laterne. „Ich helfe dir“, sagte er. Zusammen suchten sie unter dem Laub und hinter einem Stein. Plötzlich glänzte etwas im Licht. Da lag die Nuss! Das Eichhörnchen hüpfte vor Freude auf einen Ast.",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Es",
+       "syl": [
+        "Es"
+       ]
+      },
+      {
+       "w": "war",
+       "syl": [
+        "war"
+       ]
+      },
+      {
+       "w": "schon",
+       "syl": [
+        "schon"
+       ]
+      },
+      {
+       "w": "dunkel",
+       "syl": [
+        "dun",
+        "kel"
+       ]
+      },
+      {
+       "w": "im",
+       "syl": [
+        "im"
+       ]
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Das",
+       "syl": [
+        "Das"
+       ]
+      },
+      {
+       "w": "Eichhörnchen",
+       "syl": [
+        "Eich",
+        "hörn",
+        "chen"
+       ]
+      },
+      {
+       "w": "suchte",
+       "syl": [
+        "such",
+        "te"
+       ]
+      },
+      {
+       "w": "seine",
+       "syl": [
+        "sei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Nuss",
+       "syl": [
+        "Nuss"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Am",
+       "syl": [
+        "Am"
+       ]
+      },
+      {
+       "w": "Morgen",
+       "syl": [
+        "Mor",
+        "gen"
+       ]
+      },
+      {
+       "w": "hatte",
+       "syl": [
+        "hat",
+        "te"
+       ]
+      },
+      {
+       "w": "es",
+       "syl": [
+        "es"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Nuss",
+       "syl": [
+        "Nuss"
+       ]
+      },
+      {
+       "w": "vergraben",
+       "syl": [
+        "ver",
+        "gra",
+        "ben"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Aber",
+       "syl": [
+        "A",
+        "ber"
+       ]
+      },
+      {
+       "w": "wo",
+       "syl": [
+        "wo"
+       ]
+      },
+      {
+       "w": "nur",
+       "syl": [
+        "nur"
+       ],
+       "p": "?"
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "kam",
+       "syl": [
+        "kam"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Lesefuchs",
+       "syl": [
+        "Le",
+        "se",
+        "fuchs"
+       ]
+      },
+      {
+       "w": "mit",
+       "syl": [
+        "mit"
+       ]
+      },
+      {
+       "w": "seiner",
+       "syl": [
+        "sei",
+        "ner"
+       ]
+      },
+      {
+       "w": "Laterne",
+       "syl": [
+        "La",
+        "ter",
+        "ne"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Ich",
+       "syl": [
+        "Ich"
+       ],
+       "pre": "„"
+      },
+      {
+       "w": "helfe",
+       "syl": [
+        "hel",
+        "fe"
+       ]
+      },
+      {
+       "w": "dir",
+       "syl": [
+        "dir"
+       ],
+       "p": "“,"
+      },
+      {
+       "w": "sagte",
+       "syl": [
+        "sag",
+        "te"
+       ]
+      },
+      {
+       "w": "er",
+       "syl": [
+        "er"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Zusammen",
+       "syl": [
+        "Zu",
+        "sam",
+        "men"
+       ]
+      },
+      {
+       "w": "suchten",
+       "syl": [
+        "such",
+        "ten"
+       ]
+      },
+      {
+       "w": "sie",
+       "syl": [
+        "sie"
+       ]
+      },
+      {
+       "w": "unter",
+       "syl": [
+        "un",
+        "ter"
+       ]
+      },
+      {
+       "w": "dem",
+       "syl": [
+        "dem"
+       ]
+      },
+      {
+       "w": "Laub",
+       "syl": [
+        "Laub"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "hinter",
+       "syl": [
+        "hin",
+        "ter"
+       ]
+      },
+      {
+       "w": "einem",
+       "syl": [
+        "ei",
+        "nem"
+       ]
+      },
+      {
+       "w": "Stein",
+       "syl": [
+        "Stein"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Plötzlich",
+       "syl": [
+        "Plötz",
+        "lich"
+       ]
+      },
+      {
+       "w": "glänzte",
+       "syl": [
+        "glänz",
+        "te"
+       ]
+      },
+      {
+       "w": "etwas",
+       "syl": [
+        "et",
+        "was"
+       ]
+      },
+      {
+       "w": "im",
+       "syl": [
+        "im"
+       ]
+      },
+      {
+       "w": "Licht",
+       "syl": [
+        "Licht"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "lag",
+       "syl": [
+        "lag"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Nuss",
+       "syl": [
+        "Nuss"
+       ],
+       "p": "!"
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Das",
+       "syl": [
+        "Das"
+       ]
+      },
+      {
+       "w": "Eichhörnchen",
+       "syl": [
+        "Eich",
+        "hörn",
+        "chen"
+       ]
+      },
+      {
+       "w": "hüpfte",
+       "syl": [
+        "hüpf",
+        "te"
+       ]
+      },
+      {
+       "w": "vor",
+       "syl": [
+        "vor"
+       ]
+      },
+      {
+       "w": "Freude",
+       "syl": [
+        "Freu",
+        "de"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ]
+      },
+      {
+       "w": "einen",
+       "syl": [
+        "ei",
+        "nen"
+       ]
+      },
+      {
+       "w": "Ast",
+       "syl": [
+        "Ast"
+       ],
+       "p": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alte-laterne",
+   "title": "Die alte Laterne",
+   "level": 3,
+   "grade": "2-3",
+   "word_count": 66,
+   "plain": "Mitten im Wald stand eine alte Laterne. Sie leuchtete schon lange nicht mehr. Die Glühwürmchen darin schliefen tief und fest. Eines Abends setzte sich der Lesefuchs neben die Laterne. Er las leise aus seinem Buch vor. Bei jedem Satz wurde es ein wenig heller. Ein Glühwürmchen nach dem anderen wachte auf. Am Ende funkelte die Laterne wie ein kleiner Stern. Der Igel kam herbei und staunte.",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Mitten",
+       "syl": [
+        "Mit",
+        "ten"
+       ]
+      },
+      {
+       "w": "im",
+       "syl": [
+        "im"
+       ]
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ]
+      },
+      {
+       "w": "stand",
+       "syl": [
+        "stand"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "alte",
+       "syl": [
+        "al",
+        "te"
+       ]
+      },
+      {
+       "w": "Laterne",
+       "syl": [
+        "La",
+        "ter",
+        "ne"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Sie",
+       "syl": [
+        "Sie"
+       ]
+      },
+      {
+       "w": "leuchtete",
+       "syl": [
+        "leuch",
+        "te",
+        "te"
+       ]
+      },
+      {
+       "w": "schon",
+       "syl": [
+        "schon"
+       ]
+      },
+      {
+       "w": "lange",
+       "syl": [
+        "lan",
+        "ge"
+       ]
+      },
+      {
+       "w": "nicht",
+       "syl": [
+        "nicht"
+       ]
+      },
+      {
+       "w": "mehr",
+       "syl": [
+        "mehr"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Die",
+       "syl": [
+        "Die"
+       ]
+      },
+      {
+       "w": "Glühwürmchen",
+       "syl": [
+        "Glüh",
+        "würm",
+        "chen"
+       ]
+      },
+      {
+       "w": "darin",
+       "syl": [
+        "dar",
+        "in"
+       ]
+      },
+      {
+       "w": "schliefen",
+       "syl": [
+        "schlie",
+        "fen"
+       ]
+      },
+      {
+       "w": "tief",
+       "syl": [
+        "tief"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "fest",
+       "syl": [
+        "fest"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Eines",
+       "syl": [
+        "Ei",
+        "nes"
+       ]
+      },
+      {
+       "w": "Abends",
+       "syl": [
+        "A",
+        "bends"
+       ]
+      },
+      {
+       "w": "setzte",
+       "syl": [
+        "setz",
+        "te"
+       ]
+      },
+      {
+       "w": "sich",
+       "syl": [
+        "sich"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Lesefuchs",
+       "syl": [
+        "Le",
+        "se",
+        "fuchs"
+       ]
+      },
+      {
+       "w": "neben",
+       "syl": [
+        "ne",
+        "ben"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Laterne",
+       "syl": [
+        "La",
+        "ter",
+        "ne"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Er",
+       "syl": [
+        "Er"
+       ]
+      },
+      {
+       "w": "las",
+       "syl": [
+        "las"
+       ]
+      },
+      {
+       "w": "leise",
+       "syl": [
+        "lei",
+        "se"
+       ]
+      },
+      {
+       "w": "aus",
+       "syl": [
+        "aus"
+       ]
+      },
+      {
+       "w": "seinem",
+       "syl": [
+        "sei",
+        "nem"
+       ]
+      },
+      {
+       "w": "Buch",
+       "syl": [
+        "Buch"
+       ]
+      },
+      {
+       "w": "vor",
+       "syl": [
+        "vor"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Bei",
+       "syl": [
+        "Bei"
+       ]
+      },
+      {
+       "w": "jedem",
+       "syl": [
+        "je",
+        "dem"
+       ]
+      },
+      {
+       "w": "Satz",
+       "syl": [
+        "Satz"
+       ]
+      },
+      {
+       "w": "wurde",
+       "syl": [
+        "wur",
+        "de"
+       ]
+      },
+      {
+       "w": "es",
+       "syl": [
+        "es"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "wenig",
+       "syl": [
+        "we",
+        "nig"
+       ]
+      },
+      {
+       "w": "heller",
+       "syl": [
+        "hel",
+        "ler"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Ein",
+       "syl": [
+        "Ein"
+       ]
+      },
+      {
+       "w": "Glühwürmchen",
+       "syl": [
+        "Glüh",
+        "würm",
+        "chen"
+       ]
+      },
+      {
+       "w": "nach",
+       "syl": [
+        "nach"
+       ]
+      },
+      {
+       "w": "dem",
+       "syl": [
+        "dem"
+       ]
+      },
+      {
+       "w": "anderen",
+       "syl": [
+        "an",
+        "de",
+        "ren"
+       ]
+      },
+      {
+       "w": "wachte",
+       "syl": [
+        "wach",
+        "te"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Am",
+       "syl": [
+        "Am"
+       ]
+      },
+      {
+       "w": "Ende",
+       "syl": [
+        "En",
+        "de"
+       ]
+      },
+      {
+       "w": "funkelte",
+       "syl": [
+        "fun",
+        "kel",
+        "te"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Laterne",
+       "syl": [
+        "La",
+        "ter",
+        "ne"
+       ]
+      },
+      {
+       "w": "wie",
+       "syl": [
+        "wie"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ]
+      },
+      {
+       "w": "kleiner",
+       "syl": [
+        "klei",
+        "ner"
+       ]
+      },
+      {
+       "w": "Stern",
+       "syl": [
+        "Stern"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Igel",
+       "syl": [
+        "I",
+        "gel"
+       ]
+      },
+      {
+       "w": "kam",
+       "syl": [
+        "kam"
+       ]
+      },
+      {
+       "w": "herbei",
+       "syl": [
+        "her",
+        "bei"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "staunte",
+       "syl": [
+        "staun",
+        "te"
+       ],
+       "p": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laternenfest",
+   "title": "Das Laternenfest",
+   "level": 4,
+   "grade": "3-4",
+   "word_count": 84,
+   "plain": "Einmal im Jahr feierten die Waldtiere das Laternenfest. Doch in diesem Herbst blieb der Wald still und dunkel. Alle Lichter schliefen noch. Die Igelkinder waren traurig, denn ohne Licht gab es kein Fest. Da schlug der Lesefuchs sein Buch auf und begann zu lesen. Seine Stimme klang warm und ruhig. Zuerst glühten die Pilzlaternen am Wegrand auf. Dann funkelten die Glühwürmchen in den Zweigen. Bald leuchtete der ganze Wald. Die Eichhörnchen tanzten auf einem Baumstumpf, und die Igelkinder lachten. Nun konnte das Laternenfest beginnen.",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Einmal",
+       "syl": [
+        "Ein",
+        "mal"
+       ]
+      },
+      {
+       "w": "im",
+       "syl": [
+        "im"
+       ]
+      },
+      {
+       "w": "Jahr",
+       "syl": [
+        "Jahr"
+       ]
+      },
+      {
+       "w": "feierten",
+       "syl": [
+        "fei",
+        "er",
+        "ten"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Waldtiere",
+       "syl": [
+        "Wald",
+        "tie",
+        "re"
+       ]
+      },
+      {
+       "w": "das",
+       "syl": [
+        "das"
+       ]
+      },
+      {
+       "w": "Laternenfest",
+       "syl": [
+        "La",
+        "ter",
+        "nen",
+        "fest"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Doch",
+       "syl": [
+        "Doch"
+       ]
+      },
+      {
+       "w": "in",
+       "syl": [
+        "in"
+       ]
+      },
+      {
+       "w": "diesem",
+       "syl": [
+        "die",
+        "sem"
+       ]
+      },
+      {
+       "w": "Herbst",
+       "syl": [
+        "Herbst"
+       ]
+      },
+      {
+       "w": "blieb",
+       "syl": [
+        "blieb"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ]
+      },
+      {
+       "w": "still",
+       "syl": [
+        "still"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "dunkel",
+       "syl": [
+        "dun",
+        "kel"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Alle",
+       "syl": [
+        "Al",
+        "le"
+       ]
+      },
+      {
+       "w": "Lichter",
+       "syl": [
+        "Lich",
+        "ter"
+       ]
+      },
+      {
+       "w": "schliefen",
+       "syl": [
+        "schlie",
+        "fen"
+       ]
+      },
+      {
+       "w": "noch",
+       "syl": [
+        "noch"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Die",
+       "syl": [
+        "Die"
+       ]
+      },
+      {
+       "w": "Igelkinder",
+       "syl": [
+        "I",
+        "gel",
+        "kin",
+        "der"
+       ]
+      },
+      {
+       "w": "waren",
+       "syl": [
+        "wa",
+        "ren"
+       ]
+      },
+      {
+       "w": "traurig",
+       "syl": [
+        "trau",
+        "rig"
+       ],
+       "p": ","
+      },
+      {
+       "w": "denn",
+       "syl": [
+        "denn"
+       ]
+      },
+      {
+       "w": "ohne",
+       "syl": [
+        "oh",
+        "ne"
+       ]
+      },
+      {
+       "w": "Licht",
+       "syl": [
+        "Licht"
+       ]
+      },
+      {
+       "w": "gab",
+       "syl": [
+        "gab"
+       ]
+      },
+      {
+       "w": "es",
+       "syl": [
+        "es"
+       ]
+      },
+      {
+       "w": "kein",
+       "syl": [
+        "kein"
+       ]
+      },
+      {
+       "w": "Fest",
+       "syl": [
+        "Fest"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "schlug",
+       "syl": [
+        "schlug"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Lesefuchs",
+       "syl": [
+        "Le",
+        "se",
+        "fuchs"
+       ]
+      },
+      {
+       "w": "sein",
+       "syl": [
+        "sein"
+       ]
+      },
+      {
+       "w": "Buch",
+       "syl": [
+        "Buch"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "begann",
+       "syl": [
+        "be",
+        "gann"
+       ]
+      },
+      {
+       "w": "zu",
+       "syl": [
+        "zu"
+       ]
+      },
+      {
+       "w": "lesen",
+       "syl": [
+        "le",
+        "sen"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Seine",
+       "syl": [
+        "Sei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Stimme",
+       "syl": [
+        "Stim",
+        "me"
+       ]
+      },
+      {
+       "w": "klang",
+       "syl": [
+        "klang"
+       ]
+      },
+      {
+       "w": "warm",
+       "syl": [
+        "warm"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "ruhig",
+       "syl": [
+        "ru",
+        "hig"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Zuerst",
+       "syl": [
+        "Zu",
+        "erst"
+       ]
+      },
+      {
+       "w": "glühten",
+       "syl": [
+        "glüh",
+        "ten"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Pilzlaternen",
+       "syl": [
+        "Pilz",
+        "la",
+        "ter",
+        "nen"
+       ]
+      },
+      {
+       "w": "am",
+       "syl": [
+        "am"
+       ]
+      },
+      {
+       "w": "Wegrand",
+       "syl": [
+        "Weg",
+        "rand"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Dann",
+       "syl": [
+        "Dann"
+       ]
+      },
+      {
+       "w": "funkelten",
+       "syl": [
+        "fun",
+        "kel",
+        "ten"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Glühwürmchen",
+       "syl": [
+        "Glüh",
+        "würm",
+        "chen"
+       ]
+      },
+      {
+       "w": "in",
+       "syl": [
+        "in"
+       ]
+      },
+      {
+       "w": "den",
+       "syl": [
+        "den"
+       ]
+      },
+      {
+       "w": "Zweigen",
+       "syl": [
+        "Zwei",
+        "gen"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Bald",
+       "syl": [
+        "Bald"
+       ]
+      },
+      {
+       "w": "leuchtete",
+       "syl": [
+        "leuch",
+        "te",
+        "te"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "ganze",
+       "syl": [
+        "gan",
+        "ze"
+       ]
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Die",
+       "syl": [
+        "Die"
+       ]
+      },
+      {
+       "w": "Eichhörnchen",
+       "syl": [
+        "Eich",
+        "hörn",
+        "chen"
+       ]
+      },
+      {
+       "w": "tanzten",
+       "syl": [
+        "tanz",
+        "ten"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ]
+      },
+      {
+       "w": "einem",
+       "syl": [
+        "ei",
+        "nem"
+       ]
+      },
+      {
+       "w": "Baumstumpf",
+       "syl": [
+        "Baum",
+        "stumpf"
+       ],
+       "p": ","
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Igelkinder",
+       "syl": [
+        "I",
+        "gel",
+        "kin",
+        "der"
+       ]
+      },
+      {
+       "w": "lachten",
+       "syl": [
+        "lach",
+        "ten"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Nun",
+       "syl": [
+        "Nun"
+       ]
+      },
+      {
+       "w": "konnte",
+       "syl": [
+        "konn",
+        "te"
+       ]
+      },
+      {
+       "w": "das",
+       "syl": [
+        "das"
+       ]
+      },
+      {
+       "w": "Laternenfest",
+       "syl": [
+        "La",
+        "ter",
+        "nen",
+        "fest"
+       ]
+      },
+      {
+       "w": "beginnen",
+       "syl": [
+        "be",
+        "gin",
+        "nen"
+       ],
+       "p": "."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eichhoernchen-schlaflos",
+   "title": "Das Eichhörnchen kann nicht schlafen",
+   "level": 4,
+   "grade": "3-4",
+   "word_count": 90,
+   "plain": "Das Eichhörnchen lag in seinem Kobel und konnte nicht einschlafen. Draußen war es viel zu still. „Was ist mit dem Wald los?“, fragte es den Lesefuchs. „Der Wald ist müde geworden“, antwortete der Fuchs. „Wenn wir ihm eine Geschichte vorlesen, wacht er vielleicht wieder auf.“ Also kletterte das Eichhörnchen hinunter, und die beiden setzten sich unter die Buche. Der Fuchs las vor, und das Eichhörnchen hörte zu. Nach und nach raschelten die Blätter. Der Bach begann zu plätschern. Über ihnen blinkten die ersten Glühwürmchen. Da schlief das Eichhörnchen endlich ein.",
+   "sentences": [
+    {
+     "words": [
+      {
+       "w": "Das",
+       "syl": [
+        "Das"
+       ]
+      },
+      {
+       "w": "Eichhörnchen",
+       "syl": [
+        "Eich",
+        "hörn",
+        "chen"
+       ]
+      },
+      {
+       "w": "lag",
+       "syl": [
+        "lag"
+       ]
+      },
+      {
+       "w": "in",
+       "syl": [
+        "in"
+       ]
+      },
+      {
+       "w": "seinem",
+       "syl": [
+        "sei",
+        "nem"
+       ]
+      },
+      {
+       "w": "Kobel",
+       "syl": [
+        "Ko",
+        "bel"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "konnte",
+       "syl": [
+        "konn",
+        "te"
+       ]
+      },
+      {
+       "w": "nicht",
+       "syl": [
+        "nicht"
+       ]
+      },
+      {
+       "w": "einschlafen",
+       "syl": [
+        "ein",
+        "schla",
+        "fen"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Draußen",
+       "syl": [
+        "Drau",
+        "ßen"
+       ]
+      },
+      {
+       "w": "war",
+       "syl": [
+        "war"
+       ]
+      },
+      {
+       "w": "es",
+       "syl": [
+        "es"
+       ]
+      },
+      {
+       "w": "viel",
+       "syl": [
+        "viel"
+       ]
+      },
+      {
+       "w": "zu",
+       "syl": [
+        "zu"
+       ]
+      },
+      {
+       "w": "still",
+       "syl": [
+        "still"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Was",
+       "syl": [
+        "Was"
+       ],
+       "pre": "„"
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "mit",
+       "syl": [
+        "mit"
+       ]
+      },
+      {
+       "w": "dem",
+       "syl": [
+        "dem"
+       ]
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ]
+      },
+      {
+       "w": "los",
+       "syl": [
+        "los"
+       ],
+       "p": "?“,"
+      },
+      {
+       "w": "fragte",
+       "syl": [
+        "frag",
+        "te"
+       ]
+      },
+      {
+       "w": "es",
+       "syl": [
+        "es"
+       ]
+      },
+      {
+       "w": "den",
+       "syl": [
+        "den"
+       ]
+      },
+      {
+       "w": "Lesefuchs",
+       "syl": [
+        "Le",
+        "se",
+        "fuchs"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ],
+       "pre": "„"
+      },
+      {
+       "w": "Wald",
+       "syl": [
+        "Wald"
+       ]
+      },
+      {
+       "w": "ist",
+       "syl": [
+        "ist"
+       ]
+      },
+      {
+       "w": "müde",
+       "syl": [
+        "mü",
+        "de"
+       ]
+      },
+      {
+       "w": "geworden",
+       "syl": [
+        "ge",
+        "wor",
+        "den"
+       ],
+       "p": "“,"
+      },
+      {
+       "w": "antwortete",
+       "syl": [
+        "ant",
+        "wor",
+        "te",
+        "te"
+       ]
+      },
+      {
+       "w": "der",
+       "syl": [
+        "der"
+       ]
+      },
+      {
+       "w": "Fuchs",
+       "syl": [
+        "Fuchs"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Wenn",
+       "syl": [
+        "Wenn"
+       ],
+       "pre": "„"
+      },
+      {
+       "w": "wir",
+       "syl": [
+        "wir"
+       ]
+      },
+      {
+       "w": "ihm",
+       "syl": [
+        "ihm"
+       ]
+      },
+      {
+       "w": "eine",
+       "syl": [
+        "ei",
+        "ne"
+       ]
+      },
+      {
+       "w": "Geschichte",
+       "syl": [
+        "Ge",
+        "schich",
+        "te"
+       ]
+      },
+      {
+       "w": "vorlesen",
+       "syl": [
+        "vor",
+        "le",
+        "sen"
+       ],
+       "p": ","
+      },
+      {
+       "w": "wacht",
+       "syl": [
+        "wacht"
+       ]
+      },
+      {
+       "w": "er",
+       "syl": [
+        "er"
+       ]
+      },
+      {
+       "w": "vielleicht",
+       "syl": [
+        "viel",
+        "leicht"
+       ]
+      },
+      {
+       "w": "wieder",
+       "syl": [
+        "wie",
+        "der"
+       ]
+      },
+      {
+       "w": "auf",
+       "syl": [
+        "auf"
+       ],
+       "p": ".“"
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Also",
+       "syl": [
+        "Al",
+        "so"
+       ]
+      },
+      {
+       "w": "kletterte",
+       "syl": [
+        "klet",
+        "ter",
+        "te"
+       ]
+      },
+      {
+       "w": "das",
+       "syl": [
+        "das"
+       ]
+      },
+      {
+       "w": "Eichhörnchen",
+       "syl": [
+        "Eich",
+        "hörn",
+        "chen"
+       ]
+      },
+      {
+       "w": "hinunter",
+       "syl": [
+        "hin",
+        "un",
+        "ter"
+       ],
+       "p": ","
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "beiden",
+       "syl": [
+        "bei",
+        "den"
+       ]
+      },
+      {
+       "w": "setzten",
+       "syl": [
+        "setz",
+        "ten"
+       ]
+      },
+      {
+       "w": "sich",
+       "syl": [
+        "sich"
+       ]
+      },
+      {
+       "w": "unter",
+       "syl": [
+        "un",
+        "ter"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Buche",
+       "syl": [
+        "Bu",
+        "che"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Fuchs",
+       "syl": [
+        "Fuchs"
+       ]
+      },
+      {
+       "w": "las",
+       "syl": [
+        "las"
+       ]
+      },
+      {
+       "w": "vor",
+       "syl": [
+        "vor"
+       ],
+       "p": ","
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "das",
+       "syl": [
+        "das"
+       ]
+      },
+      {
+       "w": "Eichhörnchen",
+       "syl": [
+        "Eich",
+        "hörn",
+        "chen"
+       ]
+      },
+      {
+       "w": "hörte",
+       "syl": [
+        "hör",
+        "te"
+       ]
+      },
+      {
+       "w": "zu",
+       "syl": [
+        "zu"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Nach",
+       "syl": [
+        "Nach"
+       ]
+      },
+      {
+       "w": "und",
+       "syl": [
+        "und"
+       ]
+      },
+      {
+       "w": "nach",
+       "syl": [
+        "nach"
+       ]
+      },
+      {
+       "w": "raschelten",
+       "syl": [
+        "ra",
+        "schel",
+        "ten"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "Blätter",
+       "syl": [
+        "Blät",
+        "ter"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Der",
+       "syl": [
+        "Der"
+       ]
+      },
+      {
+       "w": "Bach",
+       "syl": [
+        "Bach"
+       ]
+      },
+      {
+       "w": "begann",
+       "syl": [
+        "be",
+        "gann"
+       ]
+      },
+      {
+       "w": "zu",
+       "syl": [
+        "zu"
+       ]
+      },
+      {
+       "w": "plätschern",
+       "syl": [
+        "plät",
+        "schern"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Über",
+       "syl": [
+        "Ü",
+        "ber"
+       ]
+      },
+      {
+       "w": "ihnen",
+       "syl": [
+        "ih",
+        "nen"
+       ]
+      },
+      {
+       "w": "blinkten",
+       "syl": [
+        "blink",
+        "ten"
+       ]
+      },
+      {
+       "w": "die",
+       "syl": [
+        "die"
+       ]
+      },
+      {
+       "w": "ersten",
+       "syl": [
+        "ers",
+        "ten"
+       ]
+      },
+      {
+       "w": "Glühwürmchen",
+       "syl": [
+        "Glüh",
+        "würm",
+        "chen"
+       ],
+       "p": "."
+      }
+     ]
+    },
+    {
+     "words": [
+      {
+       "w": "Da",
+       "syl": [
+        "Da"
+       ]
+      },
+      {
+       "w": "schlief",
+       "syl": [
+        "schlief"
+       ]
+      },
+      {
+       "w": "das",
+       "syl": [
+        "das"
+       ]
+      },
+      {
+       "w": "Eichhörnchen",
+       "syl": [
+        "Eich",
+        "hörn",
+        "chen"
+       ]
+      },
+      {
+       "w": "endlich",
+       "syl": [
+        "end",
+        "lich"
+       ]
+      },
+      {
+       "w": "ein",
+       "syl": [
+        "ein"
+       ],
+       "p": "."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+/* Lesefuchs design tokens. One file, import first: <link rel="stylesheet" href="assets/ui/tokens.css">
+   Sources: research/design-system-brief.md §5.1 (reading, contrast), research/motion-spec.md (motion, story),
+   pitch/design/project/*.dc.html (forest scene palette used in the screen designs). Fonts: assets/ui/fonts/fonts.css (bundled, offline). */
+@import url("fonts/fonts.css");
+
+:root {
+  /* ---- forest scene (screens: Main, Reading, Spell, Freed) ---- */
+  --forest-ink: #1F3A2C;        /* dark forest green: text on cream, overlay base */
+  --forest-ink-2: #3D5446;      /* secondary text on cream */
+  --forest-muted: #5A6B5F;      /* captions on cream */
+  --moss: #4F6B2F;  --moss-dark: #3E5A24;  --moss-light: #E6EFD9;
+  --cream: #F7F0E2;             /* text and buttons on the dark forest */
+  --paper: #FFFBF2;             /* reading card */
+  --paper-line: #E4DCCB;
+  --amber: #F2B33D;             /* main action (record), warm accents */
+  --overlay: rgb(31 58 44 / .72);       /* chips and labels over the forest video */
+  --overlay-strong: rgb(31 58 44 / .82);
+  --scrim: rgb(20 38 28 / .45);         /* darkens the forest behind the reading card */
+
+  /* ---- reading (design-system-brief §5.1) ---- */
+  --ink: #1F2430;               /* 14.4:1 on --bg */
+  --ink-muted: #4A5163;
+  --bg: #FBF6EC;                /* warm off-white for parent view and plain screens */
+  --gold: #E8B44A;              /* tricky word: 25% background + 2 px underline. The ONLY marking colour for the child */
+  --karaoke: rgb(232 180 74 / .40);     /* soft underline under the word the fox is reading */
+  --syl-a: #2F5F9E; --syl-b: #A0620B;   /* alternating syllable colours (Silbenzauber, optional syllable mode) */
+  --der: #0B5FB0; --die: #B8361E; --das: #0E7A55;  /* article cue, always printed as the word too */
+  --focus: #1F2430;
+
+  /* ---- type ---- */
+  --font-read: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-display: "Nunito", var(--font-read);     /* headings, buttons, fox speech */
+  --fs-task: 1.75rem;           /* 28 px: the page the child reads (brief: ≥ 24 px) */
+  --fs-body: 1.125rem; --fs-small: 1rem; --fs-h1: 2rem; --fs-h2: 1.5rem;
+  --lh: 1.6; --ls: .05em; --ws: .16em; --measure: 46ch;
+  --ls-wide: .12em; --ws-wide: .32em;
+
+  /* ---- space, radius, targets ---- */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r-sm: 8px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;
+  --tap: 48px; --tap-main: 64px;
+  --shadow-card: 0 2px 6px rgb(0 0 0 / .20), 0 12px 32px rgb(0 0 0 / .25);
+
+  /* ---- motion (motion-spec.md) ---- */
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-in-out: cubic-bezier(.4,0,.2,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);   /* only spell success and forest awake */
+  --t-fast: 150ms; --t-base: 300ms; --t-slow: 600ms; --t-scene: 1200ms;
+  --stagger-gold: 120ms; --stagger-syl: 200ms;
+}
+
+.spacing-wide { --ls: var(--ls-wide); --ws: var(--ws-wide); --lh: 1.8; }
+.read  { font: var(--fs-task)/var(--lh) var(--font-read); letter-spacing: var(--ls); word-spacing: var(--ws);
+         max-width: var(--measure); text-align: left; color: var(--ink); }
+.tricky { background: rgb(232 180 74 / .25); box-shadow: inset 0 -2px 0 var(--gold); border-radius: 4px;
+          transition: background var(--t-base) var(--ease-out); }
+.karaoke { box-shadow: inset 0 -3px 0 var(--karaoke); transition: box-shadow var(--t-fast) linear; }
+.syl:nth-child(odd) { color: var(--syl-a); }  .syl:nth-child(even) { color: var(--syl-b); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 1ms; --t-base: 150ms; --t-slow: 150ms; --t-scene: 150ms; }
+  .ambient video { display: none; }   /* show the still poster instead of loops */
+}
