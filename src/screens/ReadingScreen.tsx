@@ -19,7 +19,7 @@ export function ReadingScreen() {
   const { state, level, start, stop } = useMic();
 
   const [phase, setPhase] = useState<Phase>("start");
-  const [fox, setFox] = useState<FoxState>("cheer");
+  const [fox, setFox] = useState<FoxState>("listen"); // waiting calmly; cheer is kept for real successes
   const [foxLine, setFoxLine] = useState(phrase("fox_greeting"));
   const [forest, setForest] = useState<0 | 1 | 2>(0);
   const [result, setResult] = useState<AnalyseResult | null>(null);
@@ -39,8 +39,8 @@ export function ReadingScreen() {
   async function begin() {
     session.current = await newSession(text.id);
     setPhase("foxReads");
-    await say(foxLine || phrase("fox_greeting"), "cheer"); // the greeting is spoken on the first tap (browsers block audio before)
-    await say(phrase("session_start"), "cheer");
+    await say(foxLine || phrase("fox_greeting"), "listen"); // the greeting is spoken on the first tap (browsers block audio before)
+    await say(phrase("session_start"), "read");
     setFox("read");
     setFoxLine("");
     for (const s of lines) await speak(s.words.map((w) => (w.pre ?? "") + w.w + (w.p ?? "")).join(" "), 0.9);
