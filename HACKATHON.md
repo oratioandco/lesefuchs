@@ -179,6 +179,7 @@ npm install && npm run dev   # http://localhost:5173
 - docs/motion-spec.md
 - docs/reference/multiplane-preview.html
 - docs/reference/scene-preview.html
+- docs/pitch/deck.html
 - docs/team-brief.md
 - docs/text-levels.md
 - GETTING-STARTED.md
