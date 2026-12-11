@@ -39,6 +39,7 @@ export function ReadingScreen() {
   async function begin() {
     session.current = await newSession(text.id);
     setPhase("foxReads");
+    await say(foxLine || phrase("fox_greeting"), "cheer"); // the greeting is spoken on the first tap (browsers block audio before)
     await say(phrase("session_start"), "cheer");
     setFox("read");
     setFoxLine("");

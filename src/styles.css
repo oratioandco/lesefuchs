@@ -400,8 +400,8 @@ button { font: inherit; }
 @media (prefers-reduced-motion: reduce) { .syl { transition: none; } .syl--on { transform: none; } }
 /* full page text: wide card, sentences run on, fox moves right of the card */
 .reading__page { width: min(42vw, 800px); max-width: none; align-self: flex-start; }
-.reading__page .reading-card { width: 100%; max-width: none; max-height: 60vh; overflow: auto; flex: none; }
-.reading__page .reading-card__text { font-size: clamp(17px, 1.55vw, 28px); }
+.reading__page .reading-card { width: 100%; max-width: none; max-height: calc(100vh - 230px); overflow: auto; flex: none; padding: clamp(16px, 2.2vw, 40px) clamp(20px, 2.8vw, 52px); }
+.reading__page .reading-card__text { font-size: clamp(15px, min(1.55vw, 2.75vh), 30px); line-height: 1.65; }
 .reading__page .reading-card__line { display: inline; margin: 0; }
 .reading__page .reading-card__line + .reading-card__line { margin: 0; }
 .reading__page .reading-card__line::after { content: " "; }
