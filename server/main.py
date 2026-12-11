@@ -47,6 +47,19 @@ def to_wav16k(data: bytes) -> bytes:
     return p.stdout
 
 
+def syllables(text_id: str, word: str) -> list[str]:
+    """Syllables for the Silbenzauber, from the prepared content pack (never from the model)."""
+    import re
+    key = re.sub(r"[^\wäöüß]", "", word.lower())
+    texts = [TEXTS[text_id]] if text_id in TEXTS else list(TEXTS.values())
+    for t in texts:
+        for s in t["sentences"]:
+            for w in s["words"]:
+                if re.sub(r"[^\wäöüß]", "", w["w"].lower()) == key:
+                    return w["syl"]
+    return [word]
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True, "lemonade": lemonade.alive()}
@@ -103,6 +116,8 @@ def next_step(body: dict) -> dict:
     # after practice: one more word if any is left (max 2 per page), else read the page again
     must_reread = bool(sess and sess.get("spelled_since_read") and (not todo_left or len(practiced) >= 2))
     step = orchestrator.decide(res, int(body.get("reading_no", 1)), practiced, PHRASES["child"], must_reread)
+    if step.get("_type") == "spell" and step.get("word"):
+        step["syllables"] = syllables(sess["text_id"] if sess else body.get("text_id", ""), step["word"])
     if sess is not None and step.get("_type") == "spell" and step.get("word"):
         sess["practiced"].append(step["word"])
         sess["spelled_since_read"] = True

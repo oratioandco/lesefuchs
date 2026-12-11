@@ -7,7 +7,7 @@ export interface AnalyseResult {
   duration_s: number; pauses: number; asr_s: number; transcript: string;
 }
 export interface NextStep {
-  _type: "spell" | "reread" | "freed"; word?: string;
+  _type: "spell" | "reread" | "freed"; word?: string; syllables?: string[];
   phrase_key: string; phrase_vars: Record<string, string>; phrase: string;
   source: "model" | "rules"; reason: string;
 }
