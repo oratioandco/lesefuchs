@@ -54,7 +54,7 @@ Lesefuchs is the reading coach every weak reader needs: a felt fox who reads fir
   <img src="docs/images/demo-forest.png" width="820" alt="Forest scene with the reading card during the demo">
 </p>
 
-> **Status at submission:** the backend loop (listening, deciding, speaking) and the reading screen with the read-aloud check work. Silbenzauber and the adult view exist as screen designs in [`docs/design/`](docs/design/); the developer page `/test-loop.html` runs the full loop.
+> **Status at submission:** the full page loop runs in the app: the fox reads first, the child reads (live waveform), hard words glow gold, the Silbenzauber card replaces the page and speaks the syllables, then the page is read again and the forest wakes. The adult and teacher views are concepts (mockups with sample data, below).
 
 ## How it works
 
