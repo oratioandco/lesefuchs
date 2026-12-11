@@ -8,6 +8,7 @@ import { Waveform } from "../components/Waveform";
 import { analyse, newSession, nextStep, speak, type AnalyseResult, type NextStep } from "../lib/api";
 import { getDemoLines, getDemoText, phrase } from "../lib/content";
 import { useMic } from "../lib/useMic";
+import { useReadingType } from "../lib/readingType";
 
 type Phase = "start" | "foxReads" | "yourTurn" | "checking" | "spell" | "retry" | "freed";
 
@@ -17,6 +18,7 @@ export function ReadingScreen() {
   const text = getDemoText();
   const lines = getDemoLines();
   const { state, level, start, stop } = useMic();
+  const [readingType, toggleReadingType] = useReadingType();
 
   const [phase, setPhase] = useState<Phase>("start");
   const [fox, setFox] = useState<FoxState>("listen"); // waiting calmly; cheer is kept for real successes
@@ -124,7 +126,7 @@ export function ReadingScreen() {
           <SpellCard word={spell.word ?? ""} syllables={spell.syllables ?? [spell.word ?? ""]} onDone={() => void spellDone()} />
         ) : (
           <div className="reading__page">
-            <ReadingCard title={text.title} lines={lines} tricky={tricky} />
+            <ReadingCard title={text.title} lines={lines} tricky={tricky} easy={readingType === "easy"} onToggleEasy={toggleReadingType} />
             <Waveform level={level} active={recording} />
           </div>
         )}

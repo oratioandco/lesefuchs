@@ -6,12 +6,28 @@ type ReadingCardProps = {
   lines: Sentence[];
   /** Words (any spelling) that glow gold after the check. */
   tricky?: string[];
+  /** "Leicht lesen": Andika, wider letter and word spacing, taller lines (text only, layout unchanged). */
+  easy?: boolean;
+  /** Shows the "Aa" toggle when given. */
+  onToggleEasy?: () => void;
 };
 
-export function ReadingCard({ title, lines, tricky = [] }: ReadingCardProps) {
+export function ReadingCard({ title, lines, tricky = [], easy = false, onToggleEasy }: ReadingCardProps) {
   const gold = new Set(tricky.map(normWord));
   return (
-    <section className="reading-card" aria-labelledby="reading-title">
+    <section className={easy ? "reading-card read-easy" : "reading-card"} aria-labelledby="reading-title">
+      {onToggleEasy && (
+        <button
+          type="button"
+          className="type-toggle"
+          aria-pressed={easy}
+          aria-label="Leicht lesen"
+          title={easy ? "Leicht lesen: an" : "Leicht lesen: aus"}
+          onClick={onToggleEasy}
+        >
+          Aa
+        </button>
+      )}
       <h1 className="reading-card__title" id="reading-title">
         {title}
       </h1>

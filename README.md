@@ -255,7 +255,7 @@ Read [GETTING-STARTED.md](GETTING-STARTED.md), then [DESIGN.md](DESIGN.md) for f
 
 - **Reading texts:** written for this project, free to use (`source` and `licence` fields in `assets/content/texts.json`).
 - **Fox voice:** Piper `de_DE-thorsten-medium`, CC0.
-- **Fonts:** Atkinson Hyperlegible Next and Nunito, SIL Open Font License (`assets/ui/fonts/`).
+- **Fonts:** Atkinson Hyperlegible Next, Nunito and Andika („Leicht lesen“ mode), SIL Open Font License (`assets/ui/fonts/`). Why these: [docs/research/reading-fonts.md](docs/research/reading-fonts.md).
 - **Models and libraries:** Lemonade, Whisper, Qwen3-VL-4B, FastAPI, Vite, React and others; see the table in [HACKATHON.md](HACKATHON.md).
 
 **Prepared before the event vs. built during the hackathon:** see [HACKATHON.md](HACKATHON.md).

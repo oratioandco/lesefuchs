@@ -53,7 +53,7 @@ One 16:9 stage, full-bleed forest. Everything for the child sits on top of it.
 `assets/ui/sounds/`: earcons `tap`, `rec-start`, `rec-stop`, `syl-a/b`, `spell-done`, `glow-up` (one lantern), `freed`; ambience `ambient-asleep`, `ambient-awake`, `wake-swell` (bloom). Ambience at about 15 %. Nothing plays while the mic records or TTS speaks.
 
 ## 5. Rules that make it look designed
-- Only token variables, never raw hex. Atkinson Hyperlegible Next for reading, Nunito for headings, buttons and the fox.
+- Only token variables, never raw hex. Atkinson Hyperlegible Next for reading, Nunito for headings, buttons and the fox. Optional „Leicht lesen“ mode („Aa“ button on the reading card, `.read-easy`): Andika with wider letter and word spacing, see `docs/research/reading-fonts.md`.
 - No red, no scores, no „falsch“, no streaks or points. Gold means „knifflig“, never „wrong“.
 - The forest is the reward: progress shows as light, not numbers.
 - `prefers-reduced-motion`: posters and PNG stills instead of loops, no flicker or sparks, crossfades 150 ms.
