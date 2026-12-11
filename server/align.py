@@ -127,6 +127,15 @@ def analyse(ref_words: list[str], hyp: list[dict], wav: bytes) -> dict:
                       "pause_before": pause, "conf": round(h["p"], 2) if h else 0.0})
         if h:
             prev_end = h["t1"]
+    # pauses from the audio itself: Whisper often stretches the previous word over a pause, so word gaps hide hesitations.
+    # A silence counts for the word whose onset is nearest to the end of the silence.
+    timed = [w for w in words if w["t"] is not None]
+    for s0, e0 in silences:
+        if not timed or e0 <= timed[0]["t"] - 0.3:
+            continue  # silence before the first word
+        w = min(timed, key=lambda x: abs(x["t"] - e0))
+        if abs(w["t"] - e0) <= 0.8 and w is not timed[0]:
+            w["pause_before"] = max(w["pause_before"], round(e0 - s0, 2))
     for w in words:
         if w.pop("repeat", False) and w["op"] == "ok":
             w["op"] = "repeat"
@@ -146,7 +155,7 @@ def analyse(ref_words: list[str], hyp: list[dict], wav: bytes) -> dict:
 
     def sure(w: dict) -> bool:
         # a long hesitation inside a sentence before a long word: the child got stuck there, even if it then came out right
-        if w["op"] in ("ok", "repeat") and w["pause_before"] >= 1.0 and len(norm(w["ref"])) >= 6 and w["i"] not in sentence_start:
+        if w["op"] in ("ok", "repeat") and w["pause_before"] >= PAUSE_S and len(norm(w["ref"])) >= 6 and w["i"] not in sentence_start:
             return True
         if w["op"] not in ("sub", "del"):
             return False
