@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Lesefuchs · Loop-Test</title>
+<link rel="stylesheet" href="/assets/ui/tokens.css">
+<style>
+body{font-family:var(--font-body, system-ui);background:var(--paper, #F6EFE2);color:var(--ink, #26231E);max-width:900px;margin:24px auto;padding:0 16px}
+h1{font-size:22px;margin:0 0 12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button,select{font-size:16px;padding:10px 16px;border-radius:12px;border:1px solid #c9bda6;background:#fff;cursor:pointer}
+button.rec{background:var(--gold, #F2C76E);border-color:transparent;font-weight:700}
+.page{font-size:26px;line-height:1.7;background:#fff;border-radius:16px;padding:20px 24px;margin:12px 0}
+.page span{padding:0 2px;border-radius:6px}.page .tricky{background:var(--gold, #F2C76E)}
+.page .err{text-decoration:underline dotted #b9ab92 2px}
+.meta{font-size:14px;color:#6B6355}.step{font-size:20px;background:#fff;border-radius:16px;padding:14px 20px}
+pre{font-size:12px;white-space:pre-wrap;color:#6B6355}
+</style></head><body>
+<h1>Lesefuchs · Loop-Test (Entwickler)</h1>
+<div class="row"><select id="text"></select><button id="read">Fuchs liest vor</button><button class="rec" id="rec">● Aufnehmen</button><span class="meta" id="status"></span></div>
+<div class="page" id="page"></div>
+<div class="row meta" id="stats"></div>
+<div class="step" id="step" hidden></div>
+<details><summary class="meta">Rohdaten</summary><pre id="raw"></pre></details>
+<script type="module">
+import { getText, newSession, analyse, nextStep, speak } from "/src/lib/api.ts";
+import { Recorder } from "/src/lib/recorder.ts";
+const $ = (id) => document.getElementById(id);
+let text, session, readingNo = 1, recorder = null;
+const texts = await fetch("/api/texts").then(r => r.json());
+$("text").innerHTML = texts.map(t => `<option value="${t.id}">${t.title} (Stufe ${t.level})</option>`).join("");
+async function load() {
+  text = await getText($("text").value); session = await newSession(text.id); readingNo = 1;
+  const words = text.sentences.flatMap(s => s.words);
+  $("page").innerHTML = words.map((w, i) => `<span data-i="${i}">${w.w}${w.p || ""}</span>`).join(" ");
+  $("stats").textContent = ""; $("step").hidden = true;
+}
+$("text").onchange = load; await load();
+$("read").onclick = async () => { $("status").textContent = "Fuchs liest…"; for (const s of text.sentences) await speak(s.words.map(w => w.w + (w.p || "")).join(" "), 0.9); $("status").textContent = ""; };
+$("rec").onclick = async () => {
+  if (!recorder) { recorder = new Recorder(); await recorder.start(); $("rec").textContent = "■ Fertig"; $("status").textContent = `Lesedurchgang ${readingNo}: lies jetzt vor`; return; }
+  const blob = await recorder.stop(); recorder = null; $("rec").textContent = "● Aufnehmen"; $("status").textContent = "Fuchs hört nach…";
+  const t0 = performance.now();
+  const res = await analyse(blob, text.id, readingNo, session);
+  document.querySelectorAll("#page span").forEach(s => s.className = "");
+  for (const w of res.words) {
+    const el = document.querySelector(`#page span[data-i="${w.i}"]`); if (!el) continue;
+    if (res.tricky.includes(w.ref.replace(/[^\wäöüßÄÖÜ-]/g, ""))) el.className = "tricky";
+    else if (w.op === "sub" || w.op === "del") el.className = "err";
+  }
+  const step = await nextStep(session, readingNo, res);
+  $("stats").textContent = `${res.wpm} Wörter/Min · Genauigkeit ${(res.accuracy*100).toFixed(0)}% · Pausen ${res.pauses} · knifflig: ${res.tricky.join(", ") || "–"} · Spracherkennung ${res.asr_s}s · gesamt ${((performance.now()-t0)/1000).toFixed(1)}s`;
+  $("step").hidden = false; $("step").textContent = `🦊 ${step.phrase}   (${step._type}${step.word ? ": " + step.word : ""} · ${step.source})`;
+  $("raw").textContent = JSON.stringify({ step, transcript: res.transcript, words: res.words.filter(w => w.op !== "ok") }, null, 1);
+  $("status").textContent = ""; readingNo += 1; speak(step.phrase);
+};
+</script></body></html>
