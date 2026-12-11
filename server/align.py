@@ -142,7 +142,12 @@ def analyse(ref_words: list[str], hyp: list[dict], wav: bytes) -> dict:
 
     # two signals or nothing (checked against an adult's ear review of 5 readings: errors with a pause before them
     # were all real; Whisper errors alone were mostly false alarms). Long words with a very unsure transcript also count.
+    sentence_start = {w["i"] for w in words if w["i"] == 0 or re.search(r"[.!?:“\"]$", ref_words[w["i"] - 1])}
+
     def sure(w: dict) -> bool:
+        # a long hesitation inside a sentence before a long word: the child got stuck there, even if it then came out right
+        if w["op"] in ("ok", "repeat") and w["pause_before"] >= 1.0 and len(norm(w["ref"])) >= 6 and w["i"] not in sentence_start:
+            return True
         if w["op"] not in ("sub", "del"):
             return False
         return w["pause_before"] >= PAUSE_S or (w["op"] == "sub" and w["conf"] < 0.6 and len(norm(w["ref"])) >= 8)
