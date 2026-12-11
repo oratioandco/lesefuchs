@@ -16,3 +16,4 @@ __pycache__/
 !assets/ui/sounds/*.m4a
 recordings/
 server/voices/*.onnx
+assets/recordings/*
