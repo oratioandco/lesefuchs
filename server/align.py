@@ -136,6 +136,12 @@ def analyse(ref_words: list[str], hyp: list[dict], wav: bytes) -> dict:
         w = min(timed, key=lambda x: abs(x["t"] - e0))
         if abs(w["t"] - e0) <= 0.8 and w is not timed[0]:
             w["pause_before"] = max(w["pause_before"], round(e0 - s0, 2))
+    # onset-to-onset: in a noisy room the audio never gets quiet, but a hesitation still shows as a late onset.
+    # expected duration of the previous word ~ 0.08 s per letter + 0.15 s
+    for a, b in zip(timed, timed[1:]):
+        est = (b["t"] - a["t"]) - (0.08 * len(norm(a["ref"])) + 0.15)
+        if est >= 1.2 and b["i"] == a["i"] + 1:  # stricter than silence-based: onsets are noisier
+            b["pause_before"] = max(b["pause_before"], round(est, 2))
     for w in words:
         if w.pop("repeat", False) and w["op"] == "ok":
             w["op"] = "repeat"
