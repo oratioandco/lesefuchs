@@ -9,6 +9,7 @@ button.rec{background:var(--gold, #F2C76E);border-color:transparent;font-weight:
 .page{font-size:26px;line-height:1.7;background:#fff;border-radius:16px;padding:20px 24px;margin:12px 0}
 .page span{padding:0 2px;border-radius:6px}.page .tricky{background:var(--gold, #F2C76E)}
 .page .err{text-decoration:underline dotted #b9ab92 2px}
+.syl{display:inline-block;font-size:34px;padding:6px 14px;margin:0 4px;border-radius:12px;background:#fff}.syl.on{background:var(--gold, #F2C76E)}
 .meta{font-size:14px;color:#6B6355}.step{font-size:20px;background:#fff;border-radius:16px;padding:14px 20px}
 pre{font-size:12px;white-space:pre-wrap;color:#6B6355}
 </style></head><body>
@@ -17,6 +18,7 @@ pre{font-size:12px;white-space:pre-wrap;color:#6B6355}
 <div class="page" id="page"></div>
 <div class="row meta" id="stats"></div>
 <div class="step" id="step" hidden></div>
+<div class="row" id="spell" hidden><span class="meta">Silbenzauber:</span><span id="syl"></span><button id="sayslow">Silben vorsprechen</button></div>
 <details><summary class="meta">Rohdaten</summary><pre id="raw"></pre></details>
 <script type="module">
 import { getText, newSession, analyse, nextStep, speak } from "/src/lib/api.ts";
@@ -48,6 +50,13 @@ $("rec").onclick = async () => {
   $("stats").textContent = `${res.wpm} Wörter/Min · Genauigkeit ${(res.accuracy*100).toFixed(0)}% · Pausen ${res.pauses} · knifflig: ${res.tricky.join(", ") || "–"} · Spracherkennung ${res.asr_s}s · gesamt ${((performance.now()-t0)/1000).toFixed(1)}s`;
   $("step").hidden = false; $("step").textContent = `🦊 ${step.phrase}   (${step._type}${step.word ? ": " + step.word : ""} · ${step.source})`;
   $("raw").textContent = JSON.stringify({ step, transcript: res.transcript, words: res.words.filter(w => w.op !== "ok") }, null, 1);
-  $("status").textContent = ""; readingNo += 1; speak(step.phrase);
+  $("spell").hidden = step._type !== "spell";
+  if (step._type === "spell") { $("syl").innerHTML = (step.syllables || [step.word]).map(x => `<span class="syl">${x}</span>`).join(""); }
+  $("status").textContent = ""; if (step._type !== "spell") readingNo += 1; await speak(step.phrase);
+};
+$("sayslow").onclick = async () => {
+  const els = [...document.querySelectorAll("#syl .syl")];
+  for (const el of els) { el.classList.add("on"); await speak(el.textContent, 0.7); el.classList.remove("on"); await new Promise(r => setTimeout(r, 250)); }
+  await speak(els.map(e => e.textContent).join(""), 0.85);
 };
 </script></body></html>
