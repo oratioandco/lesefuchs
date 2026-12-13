@@ -30,6 +30,7 @@
   /* ---- type ---- */
   --font-read: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --font-display: "Nunito", var(--font-read);     /* headings, buttons, fox speech */
+  --font-easy: "Andika", var(--font-read);        /* "Leicht lesen": beginner letterforms (docs/research/reading-fonts.md) */
   --fs-task: 1.75rem;           /* 28 px: the page the child reads (brief: ≥ 24 px) */
   --fs-body: 1.125rem; --fs-small: 1rem; --fs-h1: 2rem; --fs-h2: 1.5rem;
   --lh: 1.6; --ls: .05em; --ws: .16em; --measure: 46ch;
@@ -50,6 +51,10 @@
 }
 
 .spacing-wide { --ls: var(--ls-wide); --ws: var(--ws-wide); --lh: 1.8; }
+/* "Leicht lesen": Andika + wider letter AND word spacing (the word gap grows with the letter gap, Galliussi et al. 2020)
+   + line height 1.75. Andika's larger x-height already makes the text look bigger, so the font size stays and the
+   whole page still fits the card at 1440x900. Changes text only, never the layout. */
+.read-easy { --font-read: var(--font-easy); --ls: .1em; --ws: .24em; --lh: 1.75; }
 .read  { font: var(--fs-task)/var(--lh) var(--font-read); letter-spacing: var(--ls); word-spacing: var(--ws);
          max-width: var(--measure); text-align: left; color: var(--ink); }
 .tricky { background: rgb(232 180 74 / .25); box-shadow: inset 0 -2px 0 var(--gold); border-radius: 4px;
